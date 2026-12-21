@@ -1,0 +1,185 @@
+[INFO][AppLauncher]: Using device: cuda
+[INFO][AppLauncher]: Loading experience file: /home/marcus/physicalai-cloud/physical-ai26-course-project/dependencies/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[INFO]: Parsing configuration from: _physicalai_external_task_8143084e7f6043e4bed9cf23967318f8:ConveyorPickEvalEnvCfg
+[rollout] seed = 42
+[rollout] episode_length_s = 20
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-12-20_23-41-35.log[0m
+[36m======================================================================================[0m
+
+[33m23:41:35 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[INFO]: Time taken for scene creation : 1.603368 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 8
+	Environment spacing   : 15.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 1.897413 seconds
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_all                 |
+|    1    | domain_randomize_0        |
+|    2    | domain_randomize_1        |
+|    3    | domain_randomize_2        |
+|    4    | domain_randomize_3        |
++---------+---------------------------+
++-------------------------------------------------+
+|      Active Event Terms in Mode: 'interval'     |
++-------+---------------+-------------------------+
+| Index | Name          | Interval time range (s) |
++-------+---------------+-------------------------+
+|   0   | carry_on_belt |        (0.0, 0.0)       |
++-------+---------------+-------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++------------------------------------+
+|   Active Action Terms (shape: 8)   |
++-------+----------------+-----------+
+| Index | Name           | Dimension |
++-------+----------------+-----------+
+|   0   | arm_action     |         7 |
+|   1   | gripper_action |         1 |
++-------+----------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++--------+--------------------+-----------------+
+| Index  | Name               |      Shape      |
++--------+--------------------+-----------------+
+|   0    | joint_pos          |       (9,)      |
+|   1    | joint_vel          |       (9,)      |
+|   2    | joint_pos_rel      |       (9,)      |
+|   3    | joint_vel_rel      |       (9,)      |
+|   4    | actions            |       (8,)      |
+|   5    | wrist              |  (480, 640, 3)  |
+|   6    | front              |  (480, 640, 3)  |
+|   7    | joint_pos_target   |       (9,)      |
+|   8    | belt_speed         |       (1,)      |
++--------+--------------------+-----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++-----------------------------+
+|   Active Termination Terms  |
++-------+----------+----------+
+| Index | Name     | Time Out |
++-------+----------+----------+
+|   0   | time_out |   True   |
+|   1   | success  |  False   |
++-------+----------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+[rollout] warming up renderer (20 app updates)...
+[rollout] resetting environment...
+[rollout] per-episode log: outputs/rollout/20261220-234139.jsonl
+[rollout] env.reset() returned
+[rollout] camera_infos = {'wrist': (480, 640), 'front': (480, 640)}; loading policy...
+Loading local LeRobot policy 'act' from outputs/train/act_conveyor_1/checkpoints/last/pretrained_model...
+[rollout] stripped LeRobot-incompatible config fields: ['use_peft']
+Loading weights from local directory
+[SyncPolicy] n_action_steps: checkpoint 100 -> override 25
+[SyncPolicy] chunk_size=100, n_action_steps=25
+Local LeRobot policy is ready.
+Viewports docked: [Viewport (Persp)] | [Viewport 2 (Camera)]
+[video] saving the first 50 test episodes in outputs/videos/conveyor_1/h25/
+[Evaluation] Evaluating episodes 1-8 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_000_succeeded.mp4
+[Evaluation] round done: 8/8 succeeded; cumulative success rate: 1.000 [8/8]
+[Evaluation] Evaluating episodes 9-16 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_008_succeeded.mp4
+[Evaluation] round done: 7/8 succeeded; cumulative success rate: 0.938 [15/16]
+[Evaluation] Evaluating episodes 17-24 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_016_succeeded.mp4
+[Evaluation] round done: 6/8 succeeded; cumulative success rate: 0.875 [21/24]
+[Evaluation] Evaluating episodes 25-32 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_024_succeeded.mp4
+[Evaluation] round done: 8/8 succeeded; cumulative success rate: 0.906 [29/32]
+[Evaluation] Evaluating episodes 33-40 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_032_succeeded.mp4
+[Evaluation] round done: 7/8 succeeded; cumulative success rate: 0.900 [36/40]
+[Evaluation] Evaluating episodes 41-48 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_040_succeeded.mp4
+[Evaluation] round done: 8/8 succeeded; cumulative success rate: 0.917 [44/48]
+[Evaluation] Evaluating episodes 49-50 across 8 parallel env(s)...
+[video] saved outputs/videos/conveyor_1/h25/episode_048_succeeded.mp4
+[Evaluation] round done: 2/2 succeeded; cumulative success rate: 0.920 [46/50]
+[Evaluation] Final success rate: 0.920  [46/50]
+[rollout] per-episode log written to outputs/rollout/20261220-234139.jsonl; compare it with your dataset's store: uv run python scripts/store.py compare --store stores/<repo_name> --spec <your spec>.ttl --rollout-log outputs/rollout/20261220-234139.jsonl
+Loading user config located at: '/home/marcus/physicalai-cloud/physical-ai26-course-project/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/marcus/physicalai-cloud/physical-ai26-course-project/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261220_234121.log
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.196.07    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4070          | Yes: 0 |     | 12282   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2786      | 1c2b328f.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-44-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101011 (1.21.1.11)
+| Processor: AMD Ryzen 5 7500F 6-Core Processor
+| Cores: 6 | Logical Cores: 12
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 15356 | Free Memory: 9916
+| Total Page/Swap (MB): 4095 | Free Page/Swap: 2150
+|---------------------------------------------------------------------------------------------|
+2026-12-20T15:41:22Z [905ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-20T15:41:22Z [914ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+2026-12-20T15:41:24Z [2,715ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-20T15:41:24Z [3,051ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-20T15:41:25Z [3,061ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-20T15:41:27Z [5,432ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-20T15:41:27Z [5,587ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-20T15:41:27Z [5,587ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-20T15:41:27Z [5,588ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-20T15:41:30Z [8,913ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+

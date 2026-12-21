@@ -157,6 +157,15 @@ parser.add_argument(
         " episodes concurrently; the policy is batched across envs and reset between rounds."
     ),
 )
+parser.add_argument(
+    "--video_dir",
+    type=str,
+    default=None,
+    help="Save the first --video_episodes test episodes (front and wrist camera of env 0) as MP4 files here.",
+)
+parser.add_argument(
+    "--video_episodes", type=int, default=10, help="How many episodes --video_dir saves (the first ones)."
+)
 
 
 AppLauncher.add_app_launcher_args(parser)
@@ -322,10 +331,13 @@ class LeRobotSyncPolicy:
         actions_per_chunk: int | None,
         device: str,
         debug_policy_shapes: bool = False,
+        extra_state_names: list[str] | None = None,
     ):
         self.device = device
         self.debug_policy_shapes = debug_policy_shapes
         self.state_joint_names = FRANKA_JOINT_NAMES
+        # Single numbers that a task adds to observation.state after the joints, such as the belt speed.
+        self.extra_state_names = extra_state_names or []
         self.action_dim = 8
 
         self.lerobot_features = self._build_lerobot_features(camera_infos)
@@ -399,8 +411,8 @@ class LeRobotSyncPolicy:
         features = {
             "observation.state": {
                 "dtype": "float32",
-                "shape": (len(self.state_joint_names),),
-                "names": [f"{joint_name}.pos" for joint_name in self.state_joint_names],
+                "shape": (len(self.state_joint_names) + len(self.extra_state_names),),
+                "names": [f"{joint_name}.pos" for joint_name in self.state_joint_names] + self.extra_state_names,
             }
         }
         for camera_key, camera_image_shape in camera_infos.items():
@@ -426,6 +438,8 @@ class LeRobotSyncPolicy:
 
         for joint_index, joint_name in enumerate(self.state_joint_names):
             raw_observation[f"{joint_name}.pos"] = joint_pos[env_index, joint_index].item()
+        for name in self.extra_state_names:
+            raw_observation[name] = observation_dict[name][env_index].item()
 
         return raw_observation
 
@@ -675,6 +689,7 @@ def main():
         actions_per_chunk=args_cli.policy_action_horizon,
         device=args_cli.device,
         debug_policy_shapes=args_cli.debug_policy_shapes,
+        extra_state_names=getattr(env_cfg, "extra_state_names", None),
     )
 
     rate_limiter = RateLimiter(args_cli.step_hz)
@@ -682,6 +697,11 @@ def main():
     controller.reset()
 
     setup_dual_viewports()
+
+    video = None
+    if args_cli.video_dir:
+        from rollout_video import VideoSaver
+        video = VideoSaver(args_cli.video_dir, args_cli.video_episodes, camera_infos.keys())
 
 
     # Parallel evaluation runs `num_envs` episodes per synchronized round. All
@@ -715,6 +735,9 @@ def main():
         # Initial positions, lighting, and instructions of this round's episodes, right after reset.
         with torch.inference_mode():
             round_factors = start_factors(env.scene, env_cfg, range(batch))
+            if hasattr(env, "belt_speed"):
+                for env_id, factors in enumerate(round_factors):
+                    factors["belt_speed"] = {"belt": [env.belt_speed[env_id].item()]}
         language_instruction = instructions()
         for offset, factors in enumerate(round_factors):
             episode_index = episodes_done + offset
@@ -741,6 +764,8 @@ def main():
                 policy_obs_dict = preprocess_obs_dict(
                     obs_dict["policy"], language_instruction
                 )
+                if video and not done_mask[0]:
+                    video.add(policy_obs_dict, episodes_done)
                 actions = policy.get_action(policy_obs_dict).to(env.device)
                 obs_dict, _, reset_terminated, reset_time_outs, _ = env.step(actions)
 
@@ -757,6 +782,8 @@ def main():
             status = "succeeded" if success_mask[e] else "failed" if done_mask[e] else "aborted"
             instruction = language_instruction[e] if isinstance(language_instruction, list) else language_instruction
             rollout_log.write_episode(episodes_done + e, status, round_factors[e], instruction)
+            if video and e == 0:
+                video.finish(episodes_done, status)
         rollout_log.flush()
 
         round_success = int(success_mask[:batch].sum().item())

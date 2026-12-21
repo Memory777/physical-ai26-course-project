@@ -1,0 +1,86 @@
+Store   : stores/conveyor-test
+Spec    : object_motion
+Rollout : 20261220-173746  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 8 finished, 0 succeeded
+
+[belt] speed 3..8 cm/s, 5 bins, >= 10 episodes each
+  covered: 0/8 runs (0%)
+  success: 0/0 covered vs 0/8 not covered
+
+In distribution (covered on every axis: object_motion): 0/8 runs (0%)
+  success 0/0 in distribution vs 0/8 outside
+
+Belt speed: where to record more episodes:
+  belt: record more episodes at 4..5 cm/s (has 0, needs 10; 3 run(s), 3 failed)
+  belt: record more episodes at 5..6 cm/s (has 1, needs 10; 3 run(s), 3 failed)
+  belt: record more episodes at 6..7 cm/s (has 2, needs 10; 1 run(s), 1 failed)
+  belt: record more episodes at 7..8 cm/s (has 4, needs 10; 1 run(s), 1 failed)
+
+WARNING   'belt': 8 run(s) had a belt speed the dataset does not cover (8 failed)  [belt/bin/1, belt/bin/2, belt/bin/3 (+1 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/conveyor-test
+Spec    : object_pose
+Rollout : 20261220-173746  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 8 finished, 0 succeeded
+
+[blue_cup] your area x=8.660..8.790 y=6.485..6.515, cell 0.04333 x 0.015, 3x2 cells, >= 5 episodes each
+  covered: 0/3 sampled cells, 0/8 runs (0%)
+  success: 0/0 covered vs 0/8 not covered
+
+In distribution (covered on every axis: object_pose): 0/8 runs (0%)
+  success 0/0 in distribution vs 0/8 outside
+
+Record more episodes here (12 more at least; cells with failed rollout runs first):
+  blue_cup cell (i=0, j=0) x=[8.660, 8.703] y=[6.485, 6.500] centre (8.682, 6.492): has 2, needs 3 more; 4 rollout run(s) started here, 4 failed
+  blue_cup cell (i=1, j=0) x=[8.703, 8.747] y=[6.485, 6.500] centre (8.725, 6.492): has 0, needs 5 more; 3 rollout run(s) started here, 3 failed
+  blue_cup cell (i=1, j=1) x=[8.703, 8.747] y=[6.500, 6.515] centre (8.725, 6.508): has 1, needs 4 more; 1 rollout run(s) started here, 1 failed
+
+WARNING   'blue_cup': 3 of 3 sampled cell(s) are not covered by the dataset (8 run(s), 8 failed)  [blue_cup/cell/(0, 0), blue_cup/cell/(1, 0), blue_cup/cell/(1, 1)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/conveyor-test
+Spec    : image_augmentation
+Rollout : 20261220-173746  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 8 finished, 0 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 0/8 runs (0%)
+  success: 0/0 covered vs 0/8 not covered
+
+In distribution (covered on every axis: image_augmentation): 0/8 runs (0%)
+  success 0/0 in distribution vs 0/8 outside
+
+Lighting: where to record more episodes:
+  rect_light: record more episodes with intensity 2500..4333.33 and 4166.67..5333.33 K (has 0, needs 5; 3 run(s), 3 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 3000..4166.67 K (has 0, needs 5; 2 run(s), 2 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 3000..4166.67 K (has 1, needs 5; 1 run(s), 1 failed)
+  rect_light: record more episodes with intensity 4333.33..6166.67 and 3000..4166.67 K (has 0, needs 5; 1 run(s), 1 failed)
+  rect_light: record more episodes with intensity 4333.33..6166.67 and 5333.33..6500 K (has 1, needs 5; 1 run(s), 1 failed)
+
+WARNING   'rect_light': 8 run(s) started with lighting the dataset does not cover (8 failed)  [rect_light/cell/(1, 0), rect_light/cell/(0, 1), rect_light/cell/(0, 0) (+2 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : 20261220-173746
+Specs   : object_motion, object_pose, image_augmentation
+
+In distribution on every axis (object_motion, object_pose, image_augmentation): 0/8 runs (0%)
+  success 0/0 in distribution vs 0/8 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/conveyor-test/findings/
+Figures written to stores/conveyor-test/figures/compare/ (3):
+  stores/conveyor-test/figures/compare/object_motion__20261220-173746__belt.png
+  stores/conveyor-test/figures/compare/object_pose__20261220-173746__blue_cup.png
+  stores/conveyor-test/figures/compare/image_augmentation__20261220-173746__rect_light.png

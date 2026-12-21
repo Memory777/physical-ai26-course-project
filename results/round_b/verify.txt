@@ -1,0 +1,63 @@
+Store   : stores/cup-b
+Spec    : object_pose  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 94
+
+[blue_cup] x=8.800..9.000  y=6.380..6.580  covered 11/16 cells (>= 3 each)
+
+[pink_cup] x=9.000..9.200  y=6.380..6.580  covered 13/16 cells (>= 3 each)
+
+VIOLATION 'blue_cup' cell (i=0, j=2) x=[8.8, 8.85] y=[6.48, 6.53] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/8]
+VIOLATION 'blue_cup' cell (i=0, j=3) x=[8.8, 8.85] y=[6.53, 6.58] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/12]
+VIOLATION 'blue_cup' cell (i=1, j=2) x=[8.85, 8.9] y=[6.48, 6.53] has 2 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/9]
+VIOLATION 'blue_cup' cell (i=1, j=3) x=[8.85, 8.9] y=[6.53, 6.58] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/13]
+VIOLATION 'blue_cup' cell (i=3, j=3) x=[8.95, 9] y=[6.53, 6.58] has 1 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/15]
+VIOLATION 'pink_cup' cell (i=0, j=0) x=[9, 9.05] y=[6.38, 6.43] has 2 episode(s); needs at least 3  [spec/object_pose/pink_cup_grid/cell/0]
+VIOLATION 'pink_cup' cell (i=0, j=1) x=[9, 9.05] y=[6.43, 6.48] has 1 episode(s); needs at least 3  [spec/object_pose/pink_cup_grid/cell/4]
+VIOLATION 'pink_cup' cell (i=3, j=1) x=[9.15, 9.2] y=[6.43, 6.48] has 1 episode(s); needs at least 3  [spec/object_pose/pink_cup_grid/cell/7]
+WARNING   Episode 10: initial position of 'blue_cup' at (8.960965, 6.376198) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 10: initial position of 'pink_cup' at (8.988086, 6.545766) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 13: initial position of 'blue_cup' at (9.005709, 6.391264) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 16: initial position of 'blue_cup' at (9.006128, 6.411831) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 1: initial position of 'pink_cup' at (9.099413, 6.373352) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 20: initial position of 'pink_cup' at (9.149536, 6.5942) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 21: initial position of 'blue_cup' at (9.014433, 6.379736) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 22: initial position of 'pink_cup' at (9.085253, 6.376041) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 26: initial position of 'blue_cup' at (8.908492, 6.374771) is outside the required area; it does not count toward coverage  [cup-b]
+WARNING   Episode 26: initial position of 'pink_cup' at (9.216506, 6.420375) is outside the required area; it does not count toward coverage  [cup-b]
+          ... and 21 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/cup-b
+Spec    : image_augmentation  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 94
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 5 each)
+
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/cup-b
+Spec    : object_property  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/object_property.ttl)
+Episodes: 94
+
+[blue_cup] 2/2 references seen (episodes >= needed); color (0.255, 0.412, 0.882)
+  "blue cup" (name)               49 / 10  
+  "blue object" (color)           45 / 10  
+
+[pink_cup] 2/2 references seen (episodes >= needed); color (1, 0.078, 0.576)
+  "pink cup" (name)               49 / 10  
+  "pink object" (color)           45 / 10  
+
+
+RESULT: coverage spec met
+
+Findings written to stores/cup-b/findings/
+Figures written to stores/cup-b/figures/ (3):
+  stores/cup-b/figures/object_pose__blue_cup.png
+  stores/cup-b/figures/object_pose__pink_cup.png
+  stores/cup-b/figures/image_augmentation__rect_light.png

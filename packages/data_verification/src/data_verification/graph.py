@@ -111,6 +111,16 @@ def add_object_color(graph: Graph, owner: URIRef, name: str, rgb: tuple[float, f
     return node
 
 
+def add_belt_motion(graph: Graph, owner: URIRef, name: str, speed: float) -> URIRef:
+    """A conveyor belt's speed (m/s) in an episode or run (``<owner>/belt/<name>``)."""
+    node = URIRef(f"{owner}/belt/{quote(name, safe='')}")
+    graph.add((node, RDF.type, CP.BeltMotion))
+    graph.add((node, CP.name, Literal(name)))
+    graph.add((node, CP.beltSpeed, decimal_literal(speed)))
+    graph.add((owner, CP.hasBeltMotion, node))
+    return node
+
+
 def index_literal(value: int) -> Literal:
     return Literal(value, datatype=XSD.nonNegativeInteger)
 

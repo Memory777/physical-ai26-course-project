@@ -1,0 +1,71 @@
+Store   : stores/conveyor-2
+Spec    : object_motion  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_motion.ttl)
+Episodes: 120
+
+[belt] speed 3..8 cm/s  covered 5/5 bins (>= 10 each)
+
+WARNING   Episode 100: belt 'belt' at 0.084103 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 103: belt 'belt' at 0.02548 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 105: belt 'belt' at 0.080668 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 106: belt 'belt' at 0.027359 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 107: belt 'belt' at 0.080618 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 10: belt 'belt' at 0.02727 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 110: belt 'belt' at 0.027791 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 117: belt 'belt' at 0.027382 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 16: belt 'belt' at 0.084472 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 19: belt 'belt' at 0.026119 m/s is outside the required range; it does not count toward coverage  [conveyor-2]
+          ... and 15 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/conveyor-2
+Spec    : object_pose  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_pose.ttl)
+Episodes: 120
+
+[blue_cup] x=8.660..8.790  y=6.485..6.515  covered 6/6 cells (>= 5 each)
+
+WARNING   Episode 100: initial position of 'blue_cup' at (8.761419, 6.51597) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 103: initial position of 'blue_cup' at (8.795591, 6.484665) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 104: initial position of 'blue_cup' at (8.695709, 6.516828) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 108: initial position of 'blue_cup' at (8.794799, 6.487499) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 112: initial position of 'blue_cup' at (8.801664, 6.500363) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 115: initial position of 'blue_cup' at (8.797903, 6.514912) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 119: initial position of 'blue_cup' at (8.65732, 6.491838) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 11: initial position of 'blue_cup' at (8.659273, 6.499414) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 13: initial position of 'blue_cup' at (8.707658, 6.519344) is outside the required area; it does not count toward coverage  [conveyor-2]
+WARNING   Episode 15: initial position of 'blue_cup' at (8.688452, 6.516134) is outside the required area; it does not count toward coverage  [conveyor-2]
+          ... and 24 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/conveyor-2
+Spec    : image_augmentation  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/image_augmentation.ttl)
+Episodes: 120
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 5 each)
+
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/conveyor-2
+Spec    : object_property  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_property.ttl)
+Episodes: 120
+
+[blue_cup] 2/2 references seen (episodes >= needed); color (0.255, 0.412, 0.882)
+  "blue cup" (name)               61 / 10  
+  "blue object" (color)           59 / 10  
+
+
+RESULT: coverage spec met
+
+Findings written to stores/conveyor-2/findings/
+Figures written to stores/conveyor-2/figures/ (3):
+  stores/conveyor-2/figures/object_motion__belt.png
+  stores/conveyor-2/figures/object_pose__blue_cup.png
+  stores/conveyor-2/figures/image_augmentation__rect_light.png

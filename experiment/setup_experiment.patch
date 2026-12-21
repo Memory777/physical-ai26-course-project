@@ -1,0 +1,463 @@
+diff --git a/eval/cup_stacking_round_a_range.py b/eval/cup_stacking_round_a_range.py
+new file mode 100644
+index 0000000..32b1909
+--- /dev/null
++++ b/eval/cup_stacking_round_a_range.py
+@@ -0,0 +1,182 @@
++"""Cup stacking test with the Round A recording ranges (the default recording settings).
++
++Same as eval/cup_stacking_eval.py except the cup start area, the light and the wording,
++which match packages/simulator/src/simulator/tasks/cup_stacking/cup_stacking_env_cfg.py
++before round_b.patch. Use it to test a model on the range it was trained on.
++"""
++
++import math
++
++import torch
++import gymnasium as gym
++import isaaclab.sim as sim_utils
++from isaaclab.utils.seed import configure_seed
++
++from isaaclab.assets import AssetBaseCfg, RigidObject, RigidObjectCfg
++from isaaclab.managers import SceneEntityCfg
++from isaaclab.managers import TerminationTermCfg as DoneTerm
++from isaaclab.sim.schemas import MassPropertiesCfg
++from isaaclab.utils import configclass
++
++from leisaac.utils.general_assets import parse_usd_and_create_subassets
++from leisaac.utils.domain_randomization import domain_randomization
++from simulator import ASSETS_ROOT
++from simulator.assets.scenes.kitchen import KITCHEN_CFG, KITCHEN_USD_PATH
++from simulator.utils.domain_randomization import (
++    randomize_light_conditions,
++    choose_object_reference_forms,
++    randomize_objects_apart,
++)
++
++from simulator.tasks.template.single_arm_franka_cfg import (
++    SingleArmFrankaObservationsCfg,
++    SingleArmFrankaTaskEnvCfg,
++    SingleArmFrankaTaskSceneCfg,
++    SingleArmFrankaTerminationsCfg,
++)
++
++KITCHEN_OBJECTS_ROOT = ASSETS_ROOT / "scenes" / "kitchen" / "objects"
++
++
++configure_seed(42)
++
++@configclass
++class CupStackingEvalSceneCfg(SingleArmFrankaTaskSceneCfg):
++    scene: AssetBaseCfg = KITCHEN_CFG.replace(prim_path="{ENV_REGEX_NS}/Scene")
++    # RectLight baked into nycu_light_collider_wooden.usd (/root/RectLight); wrap the existing prim.
++    rect_light: AssetBaseCfg = AssetBaseCfg(prim_path="{ENV_REGEX_NS}/Scene/RectLight")
++    blue_cup: RigidObjectCfg = RigidObjectCfg(
++        prim_path="{ENV_REGEX_NS}/Scene/blue_cup",
++        spawn=sim_utils.UsdFileCfg(
++            usd_path=str(KITCHEN_OBJECTS_ROOT / "BlueCup" / "BlueCup.usd"),
++            mass_props=MassPropertiesCfg(mass=0.1),
++        ),
++        init_state=RigidObjectCfg.InitialStateCfg(pos=(8.95, 6.52, 1.0), rot=(1.0, 0.0, 0.0, 0.0)),
++    )
++    pink_cup: RigidObjectCfg = RigidObjectCfg(
++        prim_path="{ENV_REGEX_NS}/Scene/pink_cup",
++        spawn=sim_utils.UsdFileCfg(
++            usd_path=str(KITCHEN_OBJECTS_ROOT / "PinkCup" / "PinkCup.usd"),
++            mass_props=MassPropertiesCfg(mass=0.1),
++        ),
++        init_state=RigidObjectCfg.InitialStateCfg(pos=(9.07, 6.43, 1.0), rot=(1.0, 0.0, 0.0, 0.0)),
++    )
++
++
++# Success when blue cup centered over pink cup within xy tolerance and above by height_threshold.
++def blue_cup_on_top_pink_cup(
++    env,
++    blue_cup_cfg: SceneEntityCfg,
++    pink_cup_cfg: SceneEntityCfg,
++    xy_tolerance: float,
++    z_range: tuple[float, float],
++) -> torch.Tensor:
++    """Success: blue cup centred on the pink cup within ``xy_tolerance`` in x and y, and its root
++    ``z_range`` above the pink cup's root."""
++    blue_cup: RigidObject = env.scene[blue_cup_cfg.name]
++    pink_cup: RigidObject = env.scene[pink_cup_cfg.name]
++
++    offset = blue_cup.data.root_pos_w - pink_cup.data.root_pos_w
++    done = torch.all(torch.abs(offset[:, :2]) <= xy_tolerance, dim=1)
++    done = torch.logical_and(done, offset[:, 2] >= z_range[0])
++    done = torch.logical_and(done, offset[:, 2] <= z_range[1])
++    return done
++
++
++@configclass
++class EvalTerminationsCfg(SingleArmFrankaTerminationsCfg):
++    success = DoneTerm(
++        func=blue_cup_on_top_pink_cup,
++        params={
++            "blue_cup_cfg": SceneEntityCfg("blue_cup"),
++            "pink_cup_cfg": SceneEntityCfg("pink_cup"),
++            "xy_tolerance": 0.02,
++            "z_range": (0.08, 0.10),
++        },
++    )
++
++
++@configclass
++class CupStackingEvalEnvCfg(SingleArmFrankaTaskEnvCfg):
++    scene: CupStackingEvalSceneCfg = CupStackingEvalSceneCfg(env_spacing=15.0)  # kitchen is 12.1 m x 7.0 m; envs must not overlap
++    observations: SingleArmFrankaObservationsCfg = SingleArmFrankaObservationsCfg()
++    terminations: EvalTerminationsCfg = EvalTerminationsCfg()
++    task_description: str = "pick up the blue cup and place it on the pink cup."  # set from the template
++    tracked_object_names: list[str] = ["blue_cup", "pink_cup"]
++    recorded_light_names: list[str] = ["rect_light"]
++    # Object Properties axis (STAR-Gen S-PROP): phrases as in the task configuration; evaluation uses
++    # the name form and the color form equally often. The objects never change.
++    object_references: dict[str, dict[str, str]] = {
++        "blue_cup": {"name": "blue cup", "color": "blue object"},
++        "pink_cup": {"name": "pink cup", "color": "pink object"},
++    }
++    reference_weights: dict[str, float] = {"name": 0.99, "color": 0.01}
++    task_description_template: str = "pick up the {blue_cup} and place it on the {pink_cup}."
++
++    def __post_init__(self) -> None:
++        super().__post_init__()
++        self.episode_length_s = 20  # graded episode length for this task
++
++        self.viewer.eye = (0.8, 0.87, 0.67)
++        self.viewer.lookat = (0.4, -1.3, -0.2)
++        self.dynamic_reset_gripper_effort_limit = False
++
++        self.scene.robot.init_state.pos = (9.0, 6.0, 0.9)
++        self.scene.robot.init_state.rot = (0.707, 0.0, 0.0, 0.707)
++        self.scene.robot.init_state.joint_pos = {
++            "panda_joint1": 0.0,
++            "panda_joint2": -math.pi / 4.0,
++            "panda_joint3": 0.0,
++            "panda_joint4": -3.0 * math.pi / 4.0,
++            "panda_joint5": 0.0,
++            "panda_joint6": math.pi / 2.0,
++            "panda_joint7": math.pi / 4.0,
++            "panda_finger_joint1": 0.04,
++            "panda_finger_joint2": 0.04,
++        }
++
++        self.scene.front.offset.pos = (7.80362, 6.78599, 1.1197)
++        self.scene.front.offset.rot = (0.37025, 0.37025, -0.60242, -0.60242)
++        self.scene.front.offset.convention = "opengl"
++        self.scene.front.spawn.focal_length = 18.14756
++
++        parse_usd_and_create_subassets(KITCHEN_USD_PATH, self)
++
++        domain_randomization(
++            self,
++            random_options=[
++                # Cups start 20 cm apart; resample when they land closer than 11 cm (they would overlap).
++                randomize_objects_apart(
++                    pose_ranges={
++                        "blue_cup": {
++            "x": (-0.05, 0.05),
++            "y": (-0.05, 0.05),
++            "z": (0.0, 0.0),
++        },
++                        "pink_cup": {
++            "x": (0.02, 0.05),
++            "y": (0.02, 0.05),
++            "z": (0.0, 0.0),
++        },
++                    },
++                    min_distance=0.11,
++                ),
++                randomize_light_conditions(
++                    "rect_light",
++                    intensity_range=(4500.0, 5500.0),
++                    color_variation=0.0,
++                    textures=[],
++                    color_temperature_range=(5300.0, 5900.0),
++                ),
++                choose_object_reference_forms(self.reference_weights),
++            ],
++        )
++
++TASK_ID = "Team-CupStacking-RoundA-Range-v0"
++
++gym.register(
++    id=TASK_ID,
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={"env_cfg_entry_point": f"{__name__}:CupStackingEvalEnvCfg"},
++)
+diff --git a/my_specs/image_augmentation.ttl b/my_specs/image_augmentation.ttl
+new file mode 100644
+index 0000000..e996768
+--- /dev/null
++++ b/my_specs/image_augmentation.ttl
+@@ -0,0 +1,47 @@
++# Image Augmentations axis (STAR-Gen V-AUG), factor: lighting.
++#
++# You decide what "enough lighting variation" means for your dataset. Fill in
++# every "TODO" below in a copy of this file, then verify your dataset with it:
++#
++#   uv run python scripts/store.py verify --store stores/<repo_name> --spec <your copy>
++#
++# To check another axis in the same run, append its spec file after this one
++# (--spec a.ttl b.ttl, the same as repeating --spec). Axes without a spec
++# file are not checked.
++#
++# The light is the task's RectLight (scene name rect_light). Each episode's
++# intensity and color temperature at its first frame are read from the
++# dataset column lighting.<name> = [intensity, color_temperature]. The ranges
++# below are split into a grid of numBinsIntensity x numBinsColorTemperature
++# cells; every cell needs at least minEpisodesPerCell episodes.
++#
++# Units: intensity as USD inputs:intensity (the evaluation files use
++# 2500-8000); color temperature in kelvin (lower = warmer/orange, higher =
++# cooler/blue; the evaluation files use 3000-6500).
++#
++# Guide: docs/image_augmentation.md
++
++@prefix cp:   <http://taica.course/cp/ontology#> .
++@prefix spec: <http://taica.course/cp/spec/mine#> .
++
++# The Image Augmentations axis. Each block below adds one lighting requirement to it.
++spec:image_augmentation_axis a cp:ImageAugmentationAxis .
++
++# --- BEGIN LIGHT ---
++spec:image_augmentation_axis cp:hasRequirement spec:rect_light_requirement .
++
++spec:rect_light_requirement a cp:LightingRequirement ;
++    # Must match the dataset column name lighting.rect_light.
++    cp:lightName "rect_light" ;
++
++    # Ranges your data should cover. Numbers, e.g. 2500.0 (not quoted).
++    cp:intensityMin 2500.0 ; cp:intensityMax 8000.0 ;
++    cp:colorTemperatureMin 3000.0 ; cp:colorTemperatureMax 6500.0 ;
++
++    # Number of bins along each range. Whole numbers, e.g. 3.
++    cp:numBinsIntensity 3 ; cp:numBinsColorTemperature 3 ;
++
++    # Minimum number of episodes in each (intensity, temperature) cell.
++    # Whole number, e.g. 2.
++    cp:minEpisodesPerCell 5 .
++# --- END LIGHT ---
+diff --git a/my_specs/object_pose.ttl b/my_specs/object_pose.ttl
+new file mode 100644
+index 0000000..21ec2c2
+--- /dev/null
++++ b/my_specs/object_pose.ttl
+@@ -0,0 +1,90 @@
++# Object Poses axis (STAR-Gen VB-POSE), factor: object position.
++#
++# STAR-Gen's factor is the manipulated object pose. This repository checks
++# the initial position only (no orientation) and calls the factor object
++# position ("manipulated" is omitted for brevity).
++#
++# You decide what "enough coverage" means for your dataset. Fill in every
++# "TODO" below in a copy of this file, then verify your dataset with it:
++#
++#   uv run python scripts/store.py verify --store stores/<repo_name> --spec <your copy>
++#
++# To check another axis in the same run, append its spec file after this one
++# (--spec a.ttl b.ttl, the same as repeating --spec). Axes without a spec
++# file are not checked.
++#
++# verify renames the individuals below (spec:...) under the store's IRI for
++# this spec, so several copies of this file can share one store.
++#
++# Guide: docs/object_pose.md
++#
++# Units and frame: metres, env-local frame (the same frame as the
++# object_position.<name> dataset columns and the task cfg's init_state.pos).
++#
++# One block per object you want checked. Delete a block to stop checking that
++# object; copy a block to check another one. Objects without a block are
++# recorded but never checked.
++
++@prefix cp:   <http://taica.course/cp/ontology#> .
++@prefix spec: <http://taica.course/cp/spec/mine#> .
++
++# The Object Poses axis. Each block below adds one object position requirement to it.
++spec:object_pose_axis a cp:ObjectPoseAxis .
++
++# --- BEGIN OBJECT ---
++spec:object_pose_axis cp:hasRequirement spec:blue_cup_requirement .
++
++spec:blue_cup_requirement a cp:ObjectPositionRequirement ;
++    cp:hasTaskObject spec:blue_cup ;
++    cp:hasAreaConfiguration spec:blue_cup_area ;
++
++    # Minimum number of episodes whose initial position of this object falls
++    # inside each cell. Whole number, e.g. 2.
++    cp:minEpisodesPerCell 3 .
++
++spec:blue_cup a cp:TaskObject ;
++    # Must match the dataset column name object_position.blue_cup.
++    cp:name "blue_cup" .
++
++spec:blue_cup_area a cp:AreaConfiguration ;
++    cp:hasCoverageGrid spec:blue_cup_grid ;
++
++    # Rectangle your data should cover: where this object may start.
++    # Numbers, e.g. 8.80 (not quoted).
++    cp:areaXMin 8.80 ; cp:areaXMax 9.00 ;
++    cp:areaYMin 6.38 ; cp:areaYMax 6.58 .
++
++spec:blue_cup_grid a cp:CoverageGrid ;
++    # Number of cells along x (width) and along y (height).
++    # Cell width = (areaXMax - areaXMin) / numCellW. Whole numbers, e.g. 3.
++    cp:numCellW 4 ; cp:numCellH 4 .
++# --- END OBJECT ---
++
++# --- BEGIN OBJECT ---
++spec:object_pose_axis cp:hasRequirement spec:pink_cup_requirement .
++
++spec:pink_cup_requirement a cp:ObjectPositionRequirement ;
++    cp:hasTaskObject spec:pink_cup ;
++    cp:hasAreaConfiguration spec:pink_cup_area ;
++
++    # Minimum number of episodes whose initial position of this object falls
++    # inside each cell. Whole number, e.g. 2.
++    cp:minEpisodesPerCell 3 .
++
++spec:pink_cup a cp:TaskObject ;
++    # Must match the dataset column name object_position.pink_cup.
++    cp:name "pink_cup" .
++
++spec:pink_cup_area a cp:AreaConfiguration ;
++    cp:hasCoverageGrid spec:pink_cup_grid ;
++
++    # Rectangle your data should cover: where this object may start.
++    # Numbers, e.g. 8.80 (not quoted).
++    cp:areaXMin 9.00 ; cp:areaXMax 9.20 ;
++    cp:areaYMin 6.38 ; cp:areaYMax 6.58 .
++
++spec:pink_cup_grid a cp:CoverageGrid ;
++    # Number of cells along x (width) and along y (height).
++    # Cell width = (areaXMax - areaXMin) / numCellW. Whole numbers, e.g. 3.
++    cp:numCellW 4 ; cp:numCellH 4 .
++# --- END OBJECT ---
+diff --git a/my_specs/object_property.ttl b/my_specs/object_property.ttl
+new file mode 100644
+index 0000000..f8106ed
+--- /dev/null
++++ b/my_specs/object_property.ttl
+@@ -0,0 +1,93 @@
++# Object Properties axis (STAR-Gen S-PROP), factor: referencing objects based
++# on color.
++#
++# S-PROP changes only the task text, never the scene: "place the fork on the
++# left ..." becomes "place the pink object on the left ...". The task
++# configuration lists the phrases per object (object_references, e.g.
++# {"name": "fork", "color": "pink object"}) and how often each form is used
++# (reference_weights). The phrases below are already filled in: they are the
++# wording of the evaluation, so leave them unchanged. Fill in every "TODO"
++# (the minimum) in a copy of this file, then verify your dataset with it:
++#
++#   uv run python scripts/store.py verify --store stores/<repo_name> --spec <your copy>
++#
++# To check another axis in the same run, append its spec file after this one
++# (--spec a.ttl b.ttl, the same as repeating --spec). Axes without a spec
++# file are not checked.
++#
++# Each episode uses the reference whose phrase its task text contains (whole
++# words, case-insensitive). The checks: every reference below is used by at
++# least minEpisodesPerReference episodes (coverage), and each object's
++# recorded color (object_color.<name>) is the same in every episode (S-PROP
++# never changes the object).
++#
++# One block per object you want checked. Delete a block to stop checking that
++# object; copy a block to check another one.
++#
++# Guide: docs/object_property.md
++
++@prefix cp:   <http://taica.course/cp/ontology#> .
++@prefix spec: <http://taica.course/cp/spec/mine#> .
++
++# The Object Properties axis. Each block below adds one color reference requirement to it.
++spec:object_property_axis a cp:ObjectPropertyAxis .
++
++# --- BEGIN OBJECT ---
++spec:object_property_axis cp:hasRequirement spec:blue_cup_reference_requirement .
++
++spec:blue_cup_reference_requirement a cp:ColorReferenceRequirement ;
++    cp:hasTaskObject spec:blue_cup_reference_object ;
++    cp:hasReference spec:blue_cup_by_name , spec:blue_cup_by_color ;
++
++    # Minimum number of episodes per reference (each reference below needs at
++    # least this many to be "seen"). Whole number, e.g. 10. To give one
++    # reference its own minimum, add cp:minEpisodesPerReference to it.
++    cp:minEpisodesPerReference 10 .
++
++spec:blue_cup_reference_object a cp:TaskObject ;
++    # Must match the task configuration's object_references key and the
++    # dataset column object_color.blue_cup.
++    cp:name "blue_cup" .
++
++# The phrase the task text uses when it refers to the object by its name
++# (already filled in from the evaluation file; leave it unchanged):
++# object_references["blue_cup"]["name"] in the task configuration.
++spec:blue_cup_by_name a cp:NameReference ;
++    cp:phrase "blue cup" .
++
++# The phrase the task text uses when it refers to the object by its color
++# (already filled in from the evaluation file; leave it unchanged):
++# object_references["blue_cup"]["color"] in the task configuration.
++spec:blue_cup_by_color a cp:ColorReference ;
++    cp:phrase "blue object" .
++# --- END OBJECT ---
++
++# --- BEGIN OBJECT ---
++spec:object_property_axis cp:hasRequirement spec:pink_cup_reference_requirement .
++
++spec:pink_cup_reference_requirement a cp:ColorReferenceRequirement ;
++    cp:hasTaskObject spec:pink_cup_reference_object ;
++    cp:hasReference spec:pink_cup_by_name , spec:pink_cup_by_color ;
++
++    # Minimum number of episodes per reference (each reference below needs at
++    # least this many to be "seen"). Whole number, e.g. 10. To give one
++    # reference its own minimum, add cp:minEpisodesPerReference to it.
++    cp:minEpisodesPerReference 10 .
++
++spec:pink_cup_reference_object a cp:TaskObject ;
++    # Must match the task configuration's object_references key and the
++    # dataset column object_color.pink_cup.
++    cp:name "pink_cup" .
++
++# The phrase the task text uses when it refers to the object by its name
++# (already filled in from the evaluation file; leave it unchanged):
++# object_references["pink_cup"]["name"] in the task configuration.
++spec:pink_cup_by_name a cp:NameReference ;
++    cp:phrase "pink cup" .
++
++# The phrase the task text uses when it refers to the object by its color
++# (already filled in from the evaluation file; leave it unchanged):
++# object_references["pink_cup"]["color"] in the task configuration.
++spec:pink_cup_by_color a cp:ColorReference ;
++    cp:phrase "pink object" .
++# --- END OBJECT ---
+diff --git a/packages/simulator/src/simulator/datagen/state_machine/cup_stacking.py b/packages/simulator/src/simulator/datagen/state_machine/cup_stacking.py
+index 675d289..b3231dd 100644
+--- a/packages/simulator/src/simulator/datagen/state_machine/cup_stacking.py
++++ b/packages/simulator/src/simulator/datagen/state_machine/cup_stacking.py
+@@ -47,8 +47,11 @@ _GRIPPER_DOWN_ROLL_W = math.pi
+ _GRIPPER_DOWN_PITCH_W = 0.0
+ _GRIPPER_DOWN_YAW_OFFSET_RANGE = (-0.15, 0.15)
+ 
+-_SUCCESS_X_RANGE = (-0.05, 0.05)
+-_SUCCESS_Y_RANGE = (-0.05, 0.05)
++# Same rule as the test (eval/cup_stacking_eval.py): the blue cup within 2 cm of the pink cup
++# in x and y, and 8-10 cm higher. A stacked cup sits about 9.6 cm higher, so good demos pass.
++_SUCCESS_X_RANGE = (-0.02, 0.02)
++_SUCCESS_Y_RANGE = (-0.02, 0.02)
++_SUCCESS_Z_RANGE = (0.08, 0.10)
+ 
+ _FRANKA_REST_JOINT_POS = {
+     "panda_joint1": 0.0,
+@@ -186,6 +189,8 @@ class CupStackingStateMachine(StateMachineBase):
+         done = torch.logical_and(done, blue_cup_pos[:, 0] > pink_cup_pos[:, 0] + _SUCCESS_X_RANGE[0])
+         done = torch.logical_and(done, blue_cup_pos[:, 1] < pink_cup_pos[:, 1] + _SUCCESS_Y_RANGE[1])
+         done = torch.logical_and(done, blue_cup_pos[:, 1] > pink_cup_pos[:, 1] + _SUCCESS_Y_RANGE[0])
++        done = torch.logical_and(done, blue_cup_pos[:, 2] > pink_cup_pos[:, 2] + _SUCCESS_Z_RANGE[0])
++        done = torch.logical_and(done, blue_cup_pos[:, 2] < pink_cup_pos[:, 2] + _SUCCESS_Z_RANGE[1])
+         return done
+ 
+     def check_success(self, env) -> bool:

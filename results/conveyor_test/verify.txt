@@ -1,0 +1,72 @@
+Store   : stores/conveyor-test
+Spec    : object_motion  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_motion.ttl)
+Episodes: 8
+
+[belt] speed 3..8 cm/s  covered 0/5 bins (>= 10 each)
+
+VIOLATION 'belt' speed 3..4 cm/s has 1 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/0]
+VIOLATION 'belt' speed 4..5 cm/s has 0 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/1]
+VIOLATION 'belt' speed 5..6 cm/s has 1 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/2]
+VIOLATION 'belt' speed 6..7 cm/s has 2 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/3]
+VIOLATION 'belt' speed 7..8 cm/s has 4 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/4]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/conveyor-test
+Spec    : object_pose  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_pose.ttl)
+Episodes: 8
+
+[blue_cup] x=8.660..8.790  y=6.485..6.515  covered 0/6 cells (>= 5 each)
+
+VIOLATION 'blue_cup' cell (i=0, j=0) x=[8.66, 8.703333] y=[6.485, 6.5] has 2 episode(s); needs at least 5  [spec/object_pose/blue_cup_grid/cell/0]
+VIOLATION 'blue_cup' cell (i=0, j=1) x=[8.66, 8.703333] y=[6.5, 6.515] has 1 episode(s); needs at least 5  [spec/object_pose/blue_cup_grid/cell/3]
+VIOLATION 'blue_cup' cell (i=1, j=0) x=[8.703333, 8.746667] y=[6.485, 6.5] has 0 episode(s); needs at least 5  [spec/object_pose/blue_cup_grid/cell/1]
+VIOLATION 'blue_cup' cell (i=1, j=1) x=[8.703333, 8.746667] y=[6.5, 6.515] has 1 episode(s); needs at least 5  [spec/object_pose/blue_cup_grid/cell/4]
+VIOLATION 'blue_cup' cell (i=2, j=0) x=[8.746667, 8.79] y=[6.485, 6.5] has 3 episode(s); needs at least 5  [spec/object_pose/blue_cup_grid/cell/2]
+VIOLATION 'blue_cup' cell (i=2, j=1) x=[8.746667, 8.79] y=[6.5, 6.515] has 0 episode(s); needs at least 5  [spec/object_pose/blue_cup_grid/cell/5]
+WARNING   Episode 6: initial position of 'blue_cup' at (8.731327, 6.482695) is outside the required area; it does not count toward coverage  [conveyor-test]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/conveyor-test
+Spec    : image_augmentation  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/image_augmentation.ttl)
+Episodes: 8
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 0/9 cells (>= 5 each)
+
+VIOLATION 'rect_light' cell (i=0, j=0) intensity=[2500, 4333.33] temperature=[3000, 4166.67] K has 1 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/0]
+VIOLATION 'rect_light' cell (i=1, j=0) intensity=[4333.33, 6166.67] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/1]
+VIOLATION 'rect_light' cell (i=2, j=0) intensity=[6166.67, 8000] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/2]
+VIOLATION 'rect_light' cell (i=0, j=1) intensity=[2500, 4333.33] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/3]
+VIOLATION 'rect_light' cell (i=1, j=1) intensity=[4333.33, 6166.67] temperature=[4166.67, 5333.33] K has 2 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/4]
+VIOLATION 'rect_light' cell (i=2, j=1) intensity=[6166.67, 8000] temperature=[4166.67, 5333.33] K has 2 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/5]
+VIOLATION 'rect_light' cell (i=0, j=2) intensity=[2500, 4333.33] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/6]
+VIOLATION 'rect_light' cell (i=1, j=2) intensity=[4333.33, 6166.67] temperature=[5333.33, 6500] K has 1 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/7]
+VIOLATION 'rect_light' cell (i=2, j=2) intensity=[6166.67, 8000] temperature=[5333.33, 6500] K has 2 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/8]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/conveyor-test
+Spec    : object_property  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_property.ttl)
+Episodes: 8
+
+[blue_cup] 0/2 references seen (episodes >= needed); color (0.255, 0.412, 0.882)
+  "blue cup" (name)                2 / 10    unseen
+  "blue object" (color)            6 / 10    unseen
+
+VIOLATION 'blue_cup' reference "blue cup" (name) is used by 2 episode(s); needs at least 10  [spec/object_property/blue_cup_by_name]
+VIOLATION 'blue_cup' reference "blue object" (color) is used by 6 episode(s); needs at least 10  [spec/object_property/blue_cup_by_color]
+
+RESULT: coverage spec NOT met
+
+Findings written to stores/conveyor-test/findings/
+Figures written to stores/conveyor-test/figures/ (3):
+  stores/conveyor-test/figures/object_motion__belt.png
+  stores/conveyor-test/figures/object_pose__blue_cup.png
+  stores/conveyor-test/figures/image_augmentation__rect_light.png

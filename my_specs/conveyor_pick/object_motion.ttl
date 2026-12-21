@@ -1,0 +1,34 @@
+# Object Motion axis (our own, for the conveyor-pick task), factor: belt speed.
+#
+# You decide what "enough belt speeds" means for your dataset. Fill in every
+# "TODO" below in a copy of this file, then verify your dataset with it:
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> --spec <your copy>
+#
+# The belt runs at one speed per episode. It is read from the dataset column
+# belt_speed.<name> at the episode's first frame. The range below is split into
+# numBinsSpeed equal bins; every bin needs at least minEpisodesPerCell episodes.
+#
+# Units: metres per second, so 5 cm/s is 0.05. The test file
+# (eval/conveyor_pick_eval.py) uses 0.03-0.08.
+#
+# Guide: docs/conveyor_pick.md
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_motion_axis a cp:ObjectMotionAxis ;
+    cp:hasRequirement spec:belt_requirement .
+
+spec:belt_requirement a cp:BeltSpeedRequirement ;
+    # Must match the dataset column name belt_speed.belt.
+    cp:beltName "belt" ;
+
+    # Range of speeds your data should cover. Numbers, e.g. 0.03 (not quoted).
+    cp:speedMin 0.03 ; cp:speedMax 0.08 ;
+
+    # Number of bins along the range. Whole number, e.g. 5.
+    cp:numBinsSpeed 5 ;
+
+    # Minimum number of episodes in each bin. Whole number, e.g. 10.
+    cp:minEpisodesPerCell 10 .

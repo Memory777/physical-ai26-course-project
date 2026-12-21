@@ -1,0 +1,71 @@
+Store   : stores/conveyor-1
+Spec    : object_motion
+Rollout : 20261220-234139  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 50 finished, 46 succeeded
+
+[belt] speed 3..8 cm/s, 5 bins, >= 10 episodes each
+  covered: 31/50 runs (62%)
+  success: 31/31 covered vs 15/19 not covered
+
+In distribution (covered on every axis: object_motion): 31/50 runs (62%)
+  success 31/31 in distribution vs 15/19 outside
+
+Belt speed: where to record more episodes:
+  belt: record more episodes at 7..8 cm/s (has 0, needs 10; 8 run(s), 2 failed)
+  belt: record more episodes at 6..7 cm/s (has 0, needs 10; 8 run(s), 1 failed)
+  belt: record more episodes at 3..4 cm/s (has 0, needs 10; 3 run(s), 1 failed)
+
+WARNING   'belt': 19 run(s) had a belt speed the dataset does not cover (4 failed)  [belt/bin/0, belt/bin/3, belt/bin/4]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/conveyor-1
+Spec    : object_pose
+Rollout : 20261220-234139  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 50 finished, 46 succeeded
+
+[blue_cup] your area x=8.660..8.790 y=6.485..6.515, cell 0.04333 x 0.015, 3x2 cells, >= 5 episodes each
+  covered: 6/6 sampled cells, 50/50 runs (100%)
+  success: 46/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_pose): 50/50 runs (100%)
+  success 46/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/conveyor-1
+Spec    : image_augmentation
+Rollout : 20261220-234139  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 50 finished, 46 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 46/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 46/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : 20261220-234139
+Specs   : object_motion, object_pose, image_augmentation
+
+In distribution on every axis (object_motion, object_pose, image_augmentation): 31/50 runs (62%)
+  success 31/31 in distribution vs 15/19 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/conveyor-1/findings/
+Figures written to stores/conveyor-1/figures/compare/ (3):
+  stores/conveyor-1/figures/compare/object_motion__20261220-234139__belt.png
+  stores/conveyor-1/figures/compare/object_pose__20261220-234139__blue_cup.png
+  stores/conveyor-1/figures/compare/image_augmentation__20261220-234139__rect_light.png

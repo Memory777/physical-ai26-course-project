@@ -1,0 +1,67 @@
+Store   : stores/cup-a
+Spec    : object_pose  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 102
+
+[blue_cup] x=8.800..9.000  y=6.380..6.580  covered 6/16 cells (>= 3 each)
+
+[pink_cup] x=9.000..9.200  y=6.380..6.580  covered 3/16 cells (>= 3 each)
+
+VIOLATION 'blue_cup' cell (i=0, j=0) x=[8.8, 8.85] y=[6.38, 6.43] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/0]
+VIOLATION 'blue_cup' cell (i=0, j=1) x=[8.8, 8.85] y=[6.43, 6.48] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/4]
+VIOLATION 'blue_cup' cell (i=0, j=2) x=[8.8, 8.85] y=[6.48, 6.53] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/8]
+VIOLATION 'blue_cup' cell (i=0, j=3) x=[8.8, 8.85] y=[6.53, 6.58] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/12]
+VIOLATION 'blue_cup' cell (i=1, j=0) x=[8.85, 8.9] y=[6.38, 6.43] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/1]
+VIOLATION 'blue_cup' cell (i=1, j=1) x=[8.85, 8.9] y=[6.43, 6.48] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/5]
+VIOLATION 'blue_cup' cell (i=1, j=2) x=[8.85, 8.9] y=[6.48, 6.53] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/9]
+VIOLATION 'blue_cup' cell (i=1, j=3) x=[8.85, 8.9] y=[6.53, 6.58] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/13]
+VIOLATION 'blue_cup' cell (i=2, j=0) x=[8.9, 8.95] y=[6.38, 6.43] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/2]
+VIOLATION 'blue_cup' cell (i=3, j=0) x=[8.95, 9] y=[6.38, 6.43] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/3]
+          ... and 13 more VIOLATION lines (all of them are in findings/*.ttl in the store)
+WARNING   Episode 33: initial position of 'blue_cup' at (9.00221, 6.546806) is outside the required area; it does not count toward coverage  [cup-a]
+WARNING   Episode 61: initial position of 'blue_cup' at (9.003532, 6.535755) is outside the required area; it does not count toward coverage  [cup-a]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/cup-a
+Spec    : image_augmentation  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 102
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 1/9 cells (>= 5 each)
+
+VIOLATION 'rect_light' cell (i=0, j=0) intensity=[2500, 4333.33] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/0]
+VIOLATION 'rect_light' cell (i=1, j=0) intensity=[4333.33, 6166.67] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/1]
+VIOLATION 'rect_light' cell (i=2, j=0) intensity=[6166.67, 8000] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/2]
+VIOLATION 'rect_light' cell (i=0, j=1) intensity=[2500, 4333.33] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/3]
+VIOLATION 'rect_light' cell (i=1, j=1) intensity=[4333.33, 6166.67] temperature=[4166.67, 5333.33] K has 3 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/4]
+VIOLATION 'rect_light' cell (i=2, j=1) intensity=[6166.67, 8000] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/5]
+VIOLATION 'rect_light' cell (i=0, j=2) intensity=[2500, 4333.33] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/6]
+VIOLATION 'rect_light' cell (i=2, j=2) intensity=[6166.67, 8000] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/8]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/cup-a
+Spec    : object_property  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/object_property.ttl)
+Episodes: 102
+
+[blue_cup] 1/2 references seen (episodes >= needed); color (0.255, 0.412, 0.882)
+  "blue cup" (name)              102 / 10  
+  "blue object" (color)            0 / 10    unseen
+
+[pink_cup] 1/2 references seen (episodes >= needed); color (1, 0.078, 0.576)
+  "pink cup" (name)              102 / 10  
+  "pink object" (color)            0 / 10    unseen
+
+VIOLATION 'blue_cup' reference "blue object" (color) is used by 0 episode(s); needs at least 10  [spec/object_property/blue_cup_by_color]
+VIOLATION 'pink_cup' reference "pink object" (color) is used by 0 episode(s); needs at least 10  [spec/object_property/pink_cup_by_color]
+
+RESULT: coverage spec NOT met
+
+Findings written to stores/cup-a/findings/
+Figures written to stores/cup-a/figures/ (3):
+  stores/cup-a/figures/object_pose__blue_cup.png
+  stores/cup-a/figures/object_pose__pink_cup.png
+  stores/cup-a/figures/image_augmentation__rect_light.png

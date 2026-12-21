@@ -12,6 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .axes.image_augmentation.coverage import LightingCheck, LightingComparison
+from .axes.object_motion.coverage import BeltSpeedCheck, BeltSpeedComparison
 from .axes.object_pose.compare import ObjectPositionComparison
 from .axes.object_pose.coverage import ObjectPositionCheck
 
@@ -46,6 +47,8 @@ def _draw(ax, rects: list[Rect], colors: list, texts: list[str] | None, inside: 
             ax.text((a + b) / 2, (c + d) / 2, text, ha="center", va="center", fontsize=8)
     ax.set_xlabel(labels[0])
     ax.set_ylabel(labels[1])
+    if not labels[1]:  # a single row of cells: the height means nothing
+        ax.set_yticks([])
 
 
 def _count_color(n: int, minimum: int, top: int):
@@ -180,6 +183,14 @@ def save_figures(store_root: Path, result, checks: bool = True, comparisons: boo
                         f"{t.light}: episodes per cell ({t.cells_covered}/{t.cells_total} covered)", annotate,
                         out / f"{check.spec}__{t.light}.png",
                     ))
+            elif isinstance(axis, BeltSpeedCheck):
+                for t in axis.coverage:
+                    low, high = 100 * float(t.req.low), 100 * float(t.req.high)
+                    paths.append(_dataset_figure(
+                        _grid_rects((low, high), (0, 1), [t.counts]), t.req.min_episodes, (low, high, 0, 1), ("belt speed (cm/s)", ""),
+                        f"{t.req.belt}: episodes per speed ({t.covered}/{t.req.bins} covered)", True,
+                        out / f"{check.spec}__{t.req.belt}.png",
+                    ))
     for comparison in result.comparisons if comparisons else []:
         for axis in comparison.axes:
             stem = f"{comparison.spec}__{comparison.rollout}"
@@ -208,5 +219,17 @@ def save_figures(store_root: Path, result, checks: bool = True, comparisons: boo
                         [(rect, e) for rect, e, _, _ in rows], [(rect, n, s) for rect, _, n, s in rows],
                         r.min_episodes, (float(r.i0), float(r.i1), float(r.t0), float(r.t1)), ("intensity", "color temperature (K)"), light.light, annotate,
                         compare_out / f"{stem}__{light.light}.png",
+                    ))
+            elif isinstance(axis, BeltSpeedComparison):
+                for b in axis.belts:
+                    rows = []
+                    for i in sorted({*range(b.req.bins), *b.cells}):
+                        low, high = b.req.bounds(i)
+                        c = b.cells.get(i)
+                        rows.append(((100 * low, 100 * high, 0, 1), b.counts[i] if b.req.inside(i) else 0, c.runs if c else 0, c.successes if c else 0))
+                    paths.append(_comparison_figure(
+                        [(rect, e) for rect, e, _, _ in rows], [(rect, n, s) for rect, _, n, s in rows],
+                        b.req.min_episodes, (100 * float(b.req.low), 100 * float(b.req.high), 0, 1), ("belt speed (cm/s)", ""), b.req.belt, True,
+                        compare_out / f"{stem}__{b.req.belt}.png",
                     ))
     return paths

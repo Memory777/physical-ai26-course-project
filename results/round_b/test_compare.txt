@@ -1,0 +1,91 @@
+Store   : stores/cup-b
+Spec    : object_pose
+Rollout : test  (eval/cup_stacking_eval.py, seed 42)
+Runs    : 50 finished, 9 succeeded
+
+[blue_cup] your area x=8.800..9.000 y=6.380..6.580, cell 0.05 x 0.05, 4x4 cells, >= 3 episodes each
+  covered: 11/16 sampled cells, 32/50 runs (64%)
+  success: 9/32 covered vs 0/18 not covered
+
+[pink_cup] your area x=9.000..9.200 y=6.380..6.580, cell 0.05 x 0.05, 4x4 cells, >= 3 episodes each
+  covered: 13/16 sampled cells, 44/50 runs (88%)
+  success: 7/44 covered vs 2/6 not covered
+
+In distribution (covered on every axis: object_pose): 27/50 runs (54%)
+  success 7/27 in distribution vs 2/23 outside
+
+Record more episodes here (17 more at least; cells with failed rollout runs first):
+  blue_cup cell (i=1, j=3) x=[8.850, 8.900] y=[6.530, 6.580] centre (8.875, 6.555): has 0, needs 3 more; 5 rollout run(s) started here, 5 failed
+  blue_cup cell (i=0, j=2) x=[8.800, 8.850] y=[6.480, 6.530] centre (8.825, 6.505): has 0, needs 3 more; 4 rollout run(s) started here, 4 failed
+  blue_cup cell (i=0, j=3) x=[8.800, 8.850] y=[6.530, 6.580] centre (8.825, 6.555): has 0, needs 3 more; 4 rollout run(s) started here, 4 failed
+  blue_cup cell (i=3, j=3) x=[8.950, 9.000] y=[6.530, 6.580] centre (8.975, 6.555): has 1, needs 2 more; 4 rollout run(s) started here, 4 failed
+  pink_cup cell (i=0, j=1) x=[9.000, 9.050] y=[6.430, 6.480] centre (9.025, 6.455): has 1, needs 2 more; 3 rollout run(s) started here, 2 failed
+  pink_cup cell (i=3, j=1) x=[9.150, 9.200] y=[6.430, 6.480] centre (9.175, 6.455): has 1, needs 2 more; 2 rollout run(s) started here, 1 failed
+  blue_cup cell (i=1, j=2) x=[8.850, 8.900] y=[6.480, 6.530] centre (8.875, 6.505): has 2, needs 1 more; 1 rollout run(s) started here, 1 failed
+  pink_cup cell (i=0, j=0) x=[9.000, 9.050] y=[6.380, 6.430] centre (9.025, 6.405): has 2, needs 1 more; 1 rollout run(s) started here, 1 failed
+
+WARNING   'blue_cup': 5 of 16 sampled cell(s) are not covered by the dataset (18 run(s), 18 failed)  [blue_cup/cell/(0, 2), blue_cup/cell/(1, 2), blue_cup/cell/(0, 3) (+2 more)]
+WARNING   'pink_cup': 3 of 16 sampled cell(s) are not covered by the dataset (6 run(s), 4 failed)  [pink_cup/cell/(0, 0), pink_cup/cell/(0, 1), pink_cup/cell/(3, 1)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/cup-b
+Spec    : image_augmentation
+Rollout : test  (eval/cup_stacking_eval.py, seed 42)
+Runs    : 50 finished, 9 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 9/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 9/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/cup-b
+Spec    : object_property
+Rollout : test  (eval/cup_stacking_eval.py, seed 42)
+Runs    : 50 finished, 9 succeeded
+
+[blue_cup] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "blue cup" (name)               49 / 10   seen    5/24
+  "blue object" (color)           45 / 10   seen    4/26
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 9/50 seen vs 0/0 unseen or unrecognized references
+
+[pink_cup] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "pink cup" (name)               49 / 10   seen    5/24
+  "pink object" (color)           45 / 10   seen    4/26
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 9/50 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 50/50 runs (100%)
+  success 9/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : test
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 27/50 runs (54%)
+  success 7/27 in distribution vs 2/23 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/cup-b/findings/
+Figures written to stores/cup-b/figures/compare/ (3):
+  stores/cup-b/figures/compare/object_pose__test__blue_cup.png
+  stores/cup-b/figures/compare/object_pose__test__pink_cup.png
+  stores/cup-b/figures/compare/image_augmentation__test__rect_light.png

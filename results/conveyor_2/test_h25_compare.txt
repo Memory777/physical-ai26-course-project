@@ -1,0 +1,65 @@
+Store   : stores/conveyor-2
+Spec    : object_motion
+Rollout : 20261221-040302  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 50 finished, 50 succeeded
+
+[belt] speed 3..8 cm/s, 5 bins, >= 10 episodes each
+  covered: 50/50 runs (100%)
+  success: 50/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_motion): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/conveyor-2
+Spec    : object_pose
+Rollout : 20261221-040302  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 50 finished, 50 succeeded
+
+[blue_cup] your area x=8.660..8.790 y=6.485..6.515, cell 0.04333 x 0.015, 3x2 cells, >= 5 episodes each
+  covered: 6/6 sampled cells, 50/50 runs (100%)
+  success: 50/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_pose): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/conveyor-2
+Spec    : image_augmentation
+Rollout : 20261221-040302  (eval/conveyor_pick_eval.py, seed 42)
+Runs    : 50 finished, 50 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 50/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : 20261221-040302
+Specs   : object_motion, object_pose, image_augmentation
+
+In distribution on every axis (object_motion, object_pose, image_augmentation): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+RESULT: the dataset covers every rollout run on every axis
+
+Findings written to stores/conveyor-2/findings/
+Figures written to stores/conveyor-2/figures/compare/ (3):
+  stores/conveyor-2/figures/compare/object_motion__20261221-040302__belt.png
+  stores/conveyor-2/figures/compare/object_pose__20261221-040302__blue_cup.png
+  stores/conveyor-2/figures/compare/image_augmentation__20261221-040302__rect_light.png

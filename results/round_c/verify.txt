@@ -1,0 +1,58 @@
+Store   : stores/cup-c
+Spec    : object_pose  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 160
+
+[blue_cup] x=8.800..9.000  y=6.380..6.580  covered 13/16 cells (>= 3 each)
+
+[pink_cup] x=9.000..9.200  y=6.380..6.580  covered 16/16 cells (>= 3 each)
+
+VIOLATION 'blue_cup' cell (i=0, j=2) x=[8.8, 8.85] y=[6.48, 6.53] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/8]
+VIOLATION 'blue_cup' cell (i=0, j=3) x=[8.8, 8.85] y=[6.53, 6.58] has 0 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/12]
+VIOLATION 'blue_cup' cell (i=1, j=3) x=[8.85, 8.9] y=[6.53, 6.58] has 2 episode(s); needs at least 3  [spec/object_pose/blue_cup_grid/cell/13]
+WARNING   Episode 100: initial position of 'blue_cup' at (9.011516, 6.545313) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 100: initial position of 'pink_cup' at (9.057381, 6.369835) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 101: initial position of 'pink_cup' at (9.145391, 6.583126) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 102: initial position of 'pink_cup' at (9.077, 6.587743) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 103: initial position of 'blue_cup' at (8.823975, 6.366993) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 104: initial position of 'pink_cup' at (9.046032, 6.365911) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 106: initial position of 'pink_cup' at (9.10125, 6.368856) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 107: initial position of 'blue_cup' at (9.019227, 6.519897) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 107: initial position of 'pink_cup' at (9.117437, 6.595189) is outside the required area; it does not count toward coverage  [cup-c]
+WARNING   Episode 108: initial position of 'blue_cup' at (9.002423, 6.427) is outside the required area; it does not count toward coverage  [cup-c]
+          ... and 64 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/cup-c
+Spec    : image_augmentation  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 160
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 5 each)
+
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/cup-c
+Spec    : object_property  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/object_property.ttl)
+Episodes: 160
+
+[blue_cup] 2/2 references seen (episodes >= needed); color (0.255, 0.412, 0.882)
+  "blue cup" (name)               86 / 10  
+  "blue object" (color)           74 / 10  
+
+[pink_cup] 2/2 references seen (episodes >= needed); color (1, 0.078, 0.576)
+  "pink cup" (name)               86 / 10  
+  "pink object" (color)           74 / 10  
+
+
+RESULT: coverage spec met
+
+Findings written to stores/cup-c/findings/
+Figures written to stores/cup-c/figures/ (3):
+  stores/cup-c/figures/object_pose__blue_cup.png
+  stores/cup-c/figures/object_pose__pink_cup.png
+  stores/cup-c/figures/image_augmentation__rect_light.png

@@ -134,7 +134,8 @@ def _make_recorder_manager_class():
                 features.update(object_position_features(object_names))
                 features.update(lighting_features(light_names))
                 features.update(object_color_features(color_names))
-                # Append the feature specs of further verification factors here.
+                # Columns only one task has, such as the belt speed. The task fills them in build_lerobot_frame.
+                features.update(getattr(env.cfg, "extra_columns", {}))
                 return features
 
             leisaac_recorder.build_feature_from_env = build_with_factors

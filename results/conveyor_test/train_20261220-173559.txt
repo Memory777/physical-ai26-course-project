@@ -1,0 +1,127 @@
+INFO 2026-12-20 17:36:04 ot_train.py:197 {'batch_size': 8,
+ 'checkpoint_path': None,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'Memory777-AI/conveyor-test',
+             'revision': None,
+             'root': 'datasets/Memory777-AI/conveyor-test',
+             'streaming': False,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec'},
+ 'env': None,
+ 'eval': {'batch_size': 50, 'n_episodes': 50, 'use_async_envs': False},
+ 'eval_freq': 20000,
+ 'job_name': 'act_conveyor_test',
+ 'log_freq': 200,
+ 'num_workers': 8,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'grad_clip_norm': 10.0,
+               'lr': 1e-05,
+               'type': 'adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': 'outputs/train/act_conveyor_test',
+ 'peft': None,
+ 'policy': {'chunk_size': 100,
+            'device': 'cuda',
+            'dim_feedforward': 3200,
+            'dim_model': 512,
+            'dropout': 0.1,
+            'feedforward_activation': 'relu',
+            'input_features': {},
+            'kl_weight': 10.0,
+            'latent_dim': 32,
+            'license': None,
+            'n_action_steps': 100,
+            'n_decoder_layers': 1,
+            'n_encoder_layers': 4,
+            'n_heads': 8,
+            'n_obs_steps': 1,
+            'n_vae_encoder_layers': 4,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'optimizer_lr': 1e-05,
+            'optimizer_lr_backbone': 1e-05,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {},
+            'pre_norm': False,
+            'pretrained_backbone_weights': 'ResNet18_Weights.IMAGENET1K_V1',
+            'pretrained_path': None,
+            'private': None,
+            'push_to_hub': False,
+            'replace_final_stride_with_dilation': False,
+            'repo_id': None,
+            'tags': None,
+            'temporal_ensemble_coeff': None,
+            'type': 'act',
+            'use_amp': False,
+            'use_peft': False,
+            'use_vae': True,
+            'vision_backbone': 'resnet18'},
+ 'rabc_epsilon': 1e-06,
+ 'rabc_head_mode': 'sparse',
+ 'rabc_kappa': 0.01,
+ 'rabc_progress_path': None,
+ 'rename_map': {},
+ 'resume': False,
+ 'save_checkpoint': True,
+ 'save_freq': 10000,
+ 'scheduler': None,
+ 'seed': 1000,
+ 'steps': 300,
+ 'tolerance_s': 0.0001,
+ 'use_policy_training_preset': True,
+ 'use_rabc': False,
+ 'wandb': {'disable_artifact': False,
+           'enable': False,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-12-20 17:36:04 ot_train.py:205 Logs will be saved locally.
+INFO 2026-12-20 17:36:04 ot_train.py:217 Creating dataset
+INFO 2026-12-20 17:36:04 eo_utils.py:106 Using video codec: libsvtav1
+INFO 2026-12-20 17:36:04 ot_train.py:235 Creating policy
+INFO 2026-12-20 17:36:05 ot_train.py:290 Creating optimizer and scheduler
+INFO 2026-12-20 17:36:05 ot_train.py:325 Output dir: outputs/train/act_conveyor_test
+INFO 2026-12-20 17:36:05 ot_train.py:332 cfg.steps=300 (300)
+INFO 2026-12-20 17:36:05 ot_train.py:333 dataset.num_frames=4576 (5K)
+INFO 2026-12-20 17:36:05 ot_train.py:334 dataset.num_episodes=8
+INFO 2026-12-20 17:36:05 ot_train.py:337 Effective batch size: 8 x 1 = 8
+INFO 2026-12-20 17:36:05 ot_train.py:338 num_learnable_params=51603336 (52M)
+INFO 2026-12-20 17:36:05 ot_train.py:339 num_total_params=51603336 (52M)
+Training:   0%|          | 0/300 [00:00<?, ?step/s]INFO 2026-12-20 17:36:05 ot_train.py:403 Start offline training on a fixed dataset, with effective batch size: 8
+Training:   0%|          | 1/300 [00:02<12:39,  2.54s/step]Training:   1%|          | 2/300 [00:02<05:40,  1.14s/step]Training:   1%|          | 3/300 [00:02<03:26,  1.44step/s]Training:   1%|▏         | 4/300 [00:03<02:24,  2.05step/s]Training:   2%|▏         | 5/300 [00:03<01:49,  2.69step/s]Training:   2%|▏         | 6/300 [00:03<01:28,  3.31step/s]Training:   2%|▏         | 7/300 [00:03<01:15,  3.89step/s]Training:   3%|▎         | 8/300 [00:03<01:06,  4.38step/s]Training:   3%|▎         | 9/300 [00:03<01:00,  4.78step/s]Training:   3%|▎         | 10/300 [00:04<00:57,  5.08step/s]Training:   4%|▎         | 11/300 [00:04<00:55,  5.22step/s]Training:   4%|▍         | 12/300 [00:04<00:54,  5.31step/s]Training:   4%|▍         | 13/300 [00:04<00:53,  5.38step/s]Training:   5%|▍         | 14/300 [00:04<00:52,  5.44step/s]Training:   5%|▌         | 15/300 [00:04<00:52,  5.46step/s]Training:   5%|▌         | 16/300 [00:05<00:51,  5.49step/s]Training:   6%|▌         | 17/300 [00:05<00:51,  5.51step/s]Training:   6%|▌         | 18/300 [00:05<00:51,  5.52step/s]Training:   6%|▋         | 19/300 [00:05<00:50,  5.52step/s]Training:   7%|▋         | 20/300 [00:05<00:50,  5.52step/s]Training:   7%|▋         | 21/300 [00:06<00:50,  5.53step/s]Training:   7%|▋         | 22/300 [00:06<00:50,  5.53step/s]Training:   8%|▊         | 23/300 [00:06<00:49,  5.55step/s]Training:   8%|▊         | 24/300 [00:06<00:49,  5.55step/s]Training:   8%|▊         | 25/300 [00:06<00:49,  5.55step/s]Training:   9%|▊         | 26/300 [00:06<00:49,  5.54step/s]Training:   9%|▉         | 27/300 [00:07<00:49,  5.53step/s]Training:   9%|▉         | 28/300 [00:07<00:49,  5.55step/s]Training:  10%|▉         | 29/300 [00:07<00:48,  5.54step/s]Training:  10%|█         | 30/300 [00:07<00:48,  5.53step/s]Training:  10%|█         | 31/300 [00:07<00:48,  5.54step/s]Training:  11%|█         | 32/300 [00:08<00:48,  5.53step/s]Training:  11%|█         | 33/300 [00:08<00:48,  5.54step/s]Training:  11%|█▏        | 34/300 [00:08<00:47,  5.55step/s]Training:  12%|█▏        | 35/300 [00:08<00:47,  5.55step/s]Training:  12%|█▏        | 36/300 [00:08<00:47,  5.54step/s]Training:  12%|█▏        | 37/300 [00:08<00:47,  5.53step/s]Training:  13%|█▎        | 38/300 [00:09<00:47,  5.53step/s]Training:  13%|█▎        | 39/300 [00:09<00:47,  5.52step/s]Training:  13%|█▎        | 40/300 [00:09<00:46,  5.55step/s]Training:  14%|█▎        | 41/300 [00:09<00:46,  5.55step/s]Training:  14%|█▍        | 42/300 [00:09<00:46,  5.53step/s]Training:  14%|█▍        | 43/300 [00:09<00:46,  5.54step/s]Training:  15%|█▍        | 44/300 [00:10<00:46,  5.54step/s]Training:  15%|█▌        | 45/300 [00:10<00:46,  5.54step/s]Training:  15%|█▌        | 46/300 [00:10<00:45,  5.55step/s]Training:  16%|█▌        | 47/300 [00:10<00:45,  5.55step/s]Training:  16%|█▌        | 48/300 [00:10<00:45,  5.54step/s]Training:  16%|█▋        | 49/300 [00:11<00:45,  5.53step/s]Training:  17%|█▋        | 50/300 [00:11<00:45,  5.53step/s]Training:  17%|█▋        | 51/300 [00:11<00:45,  5.53step/s]Training:  17%|█▋        | 52/300 [00:11<00:44,  5.54step/s]Training:  18%|█▊        | 53/300 [00:11<00:44,  5.54step/s]Training:  18%|█▊        | 54/300 [00:11<00:44,  5.54step/s]Training:  18%|█▊        | 55/300 [00:12<00:44,  5.51step/s]Training:  19%|█▊        | 56/300 [00:12<00:44,  5.50step/s]Training:  19%|█▉        | 57/300 [00:12<00:44,  5.48step/s]Training:  19%|█▉        | 58/300 [00:12<00:44,  5.44step/s]Training:  20%|█▉        | 59/300 [00:12<00:44,  5.46step/s]Training:  20%|██        | 60/300 [00:13<00:43,  5.47step/s]Training:  20%|██        | 61/300 [00:13<00:43,  5.47step/s]Training:  21%|██        | 62/300 [00:13<00:43,  5.45step/s]Training:  21%|██        | 63/300 [00:13<00:43,  5.45step/s]Training:  21%|██▏       | 64/300 [00:13<00:43,  5.46step/s]Training:  22%|██▏       | 65/300 [00:13<00:43,  5.46step/s]Training:  22%|██▏       | 66/300 [00:14<00:42,  5.54step/s]Training:  22%|██▏       | 67/300 [00:14<00:41,  5.65step/s]Training:  23%|██▎       | 68/300 [00:14<00:40,  5.72step/s]Training:  23%|██▎       | 69/300 [00:14<00:39,  5.78step/s]Training:  23%|██▎       | 70/300 [00:14<00:39,  5.82step/s]Training:  24%|██▎       | 71/300 [00:15<00:39,  5.83step/s]Training:  24%|██▍       | 72/300 [00:15<00:38,  5.86step/s]Training:  24%|██▍       | 73/300 [00:15<00:38,  5.87step/s]Training:  25%|██▍       | 74/300 [00:15<00:38,  5.89step/s]Training:  25%|██▌       | 75/300 [00:15<00:38,  5.88step/s]Training:  25%|██▌       | 76/300 [00:15<00:38,  5.88step/s]Training:  26%|██▌       | 77/300 [00:16<00:37,  5.89step/s]Training:  26%|██▌       | 78/300 [00:16<00:37,  5.89step/s]Training:  26%|██▋       | 79/300 [00:16<00:37,  5.90step/s]Training:  27%|██▋       | 80/300 [00:16<00:37,  5.89step/s]Training:  27%|██▋       | 81/300 [00:16<00:37,  5.91step/s]Training:  27%|██▋       | 82/300 [00:16<00:36,  5.90step/s]Training:  28%|██▊       | 83/300 [00:17<00:36,  5.90step/s]Training:  28%|██▊       | 84/300 [00:17<00:36,  5.88step/s]Training:  28%|██▊       | 85/300 [00:17<00:36,  5.85step/s]Training:  29%|██▊       | 86/300 [00:17<00:36,  5.82step/s]Training:  29%|██▉       | 87/300 [00:17<00:36,  5.84step/s]Training:  29%|██▉       | 88/300 [00:17<00:36,  5.86step/s]Training:  30%|██▉       | 89/300 [00:18<00:35,  5.86step/s]Training:  30%|███       | 90/300 [00:18<00:35,  5.89step/s]Training:  30%|███       | 91/300 [00:18<00:35,  5.89step/s]Training:  31%|███       | 92/300 [00:18<00:35,  5.89step/s]Training:  31%|███       | 93/300 [00:18<00:35,  5.88step/s]Training:  31%|███▏      | 94/300 [00:18<00:35,  5.87step/s]Training:  32%|███▏      | 95/300 [00:19<00:34,  5.87step/s]Training:  32%|███▏      | 96/300 [00:19<00:34,  5.87step/s]Training:  32%|███▏      | 97/300 [00:19<00:34,  5.87step/s]Training:  33%|███▎      | 98/300 [00:19<00:34,  5.87step/s]Training:  33%|███▎      | 99/300 [00:19<00:34,  5.86step/s]Training:  33%|███▎      | 100/300 [00:19<00:34,  5.86step/s]Training:  34%|███▎      | 101/300 [00:20<00:33,  5.86step/s]Training:  34%|███▍      | 102/300 [00:20<00:33,  5.87step/s]Training:  34%|███▍      | 103/300 [00:20<00:33,  5.89step/s]Training:  35%|███▍      | 104/300 [00:20<00:33,  5.90step/s]Training:  35%|███▌      | 105/300 [00:20<00:33,  5.89step/s]Training:  35%|███▌      | 106/300 [00:20<00:32,  5.90step/s]Training:  36%|███▌      | 107/300 [00:21<00:32,  5.90step/s]Training:  36%|███▌      | 108/300 [00:21<00:32,  5.91step/s]Training:  36%|███▋      | 109/300 [00:21<00:32,  5.90step/s]Training:  37%|███▋      | 110/300 [00:21<00:32,  5.90step/s]Training:  37%|███▋      | 111/300 [00:21<00:32,  5.89step/s]Training:  37%|███▋      | 112/300 [00:21<00:31,  5.89step/s]Training:  38%|███▊      | 113/300 [00:22<00:31,  5.89step/s]Training:  38%|███▊      | 114/300 [00:22<00:31,  5.90step/s]Training:  38%|███▊      | 115/300 [00:22<00:31,  5.90step/s]Training:  39%|███▊      | 116/300 [00:22<00:31,  5.91step/s]Training:  39%|███▉      | 117/300 [00:22<00:30,  5.91step/s]Training:  39%|███▉      | 118/300 [00:23<00:30,  5.92step/s]Training:  40%|███▉      | 119/300 [00:23<00:30,  5.92step/s]Training:  40%|████      | 120/300 [00:23<00:30,  5.91step/s]Training:  40%|████      | 121/300 [00:23<00:30,  5.91step/s]Training:  41%|████      | 122/300 [00:23<00:30,  5.90step/s]Training:  41%|████      | 123/300 [00:23<00:30,  5.90step/s]Training:  41%|████▏     | 124/300 [00:24<00:29,  5.91step/s]Training:  42%|████▏     | 125/300 [00:24<00:29,  5.90step/s]Training:  42%|████▏     | 126/300 [00:24<00:29,  5.92step/s]Training:  42%|████▏     | 127/300 [00:24<00:29,  5.92step/s]Training:  43%|████▎     | 128/300 [00:24<00:29,  5.92step/s]Training:  43%|████▎     | 129/300 [00:24<00:28,  5.93step/s]Training:  43%|████▎     | 130/300 [00:25<00:28,  5.91step/s]Training:  44%|████▎     | 131/300 [00:25<00:28,  5.92step/s]Training:  44%|████▍     | 132/300 [00:25<00:28,  5.91step/s]Training:  44%|████▍     | 133/300 [00:25<00:28,  5.89step/s]Training:  45%|████▍     | 134/300 [00:25<00:28,  5.91step/s]Training:  45%|████▌     | 135/300 [00:25<00:28,  5.89step/s]Training:  45%|████▌     | 136/300 [00:26<00:27,  5.89step/s]Training:  46%|████▌     | 137/300 [00:26<00:35,  4.57step/s]Training:  46%|████▌     | 138/300 [00:26<00:33,  4.90step/s]Training:  46%|████▋     | 139/300 [00:26<00:31,  5.16step/s]Training:  47%|████▋     | 140/300 [00:26<00:29,  5.35step/s]Training:  47%|████▋     | 141/300 [00:27<00:28,  5.50step/s]Training:  47%|████▋     | 142/300 [00:27<00:28,  5.61step/s]Training:  48%|████▊     | 143/300 [00:27<00:27,  5.68step/s]Training:  48%|████▊     | 144/300 [00:27<00:27,  5.74step/s]Training:  48%|████▊     | 145/300 [00:27<00:26,  5.78step/s]Training:  49%|████▊     | 146/300 [00:27<00:26,  5.80step/s]Training:  49%|████▉     | 147/300 [00:28<00:26,  5.83step/s]Training:  49%|████▉     | 148/300 [00:28<00:25,  5.85step/s]Training:  50%|████▉     | 149/300 [00:28<00:25,  5.86step/s]Training:  50%|█████     | 150/300 [00:28<00:25,  5.87step/s]Training:  50%|█████     | 151/300 [00:28<00:25,  5.87step/s]Training:  51%|█████     | 152/300 [00:28<00:25,  5.86step/s]Training:  51%|█████     | 153/300 [00:29<00:24,  5.88step/s]Training:  51%|█████▏    | 154/300 [00:29<00:24,  5.89step/s]Training:  52%|█████▏    | 155/300 [00:29<00:24,  5.90step/s]Training:  52%|█████▏    | 156/300 [00:29<00:24,  5.90step/s]Training:  52%|█████▏    | 157/300 [00:29<00:24,  5.92step/s]Training:  53%|█████▎    | 158/300 [00:29<00:23,  5.94step/s]Training:  53%|█████▎    | 159/300 [00:30<00:23,  5.93step/s]Training:  53%|█████▎    | 160/300 [00:30<00:23,  5.93step/s]Training:  54%|█████▎    | 161/300 [00:30<00:23,  5.93step/s]Training:  54%|█████▍    | 162/300 [00:30<00:23,  5.92step/s]Training:  54%|█████▍    | 163/300 [00:30<00:23,  5.90step/s]Training:  55%|█████▍    | 164/300 [00:30<00:23,  5.89step/s]Training:  55%|█████▌    | 165/300 [00:31<00:22,  5.89step/s]Training:  55%|█████▌    | 166/300 [00:31<00:22,  5.90step/s]Training:  56%|█████▌    | 167/300 [00:31<00:22,  5.92step/s]Training:  56%|█████▌    | 168/300 [00:31<00:22,  5.91step/s]Training:  56%|█████▋    | 169/300 [00:31<00:22,  5.90step/s]Training:  57%|█████▋    | 170/300 [00:31<00:21,  5.91step/s]Training:  57%|█████▋    | 171/300 [00:32<00:21,  5.92step/s]Training:  57%|█████▋    | 172/300 [00:32<00:21,  5.93step/s]Training:  58%|█████▊    | 173/300 [00:32<00:21,  5.93step/s]Training:  58%|█████▊    | 174/300 [00:32<00:21,  5.93step/s]Training:  58%|█████▊    | 175/300 [00:32<00:21,  5.94step/s]Training:  59%|█████▊    | 176/300 [00:32<00:20,  5.95step/s]Training:  59%|█████▉    | 177/300 [00:33<00:20,  5.94step/s]Training:  59%|█████▉    | 178/300 [00:33<00:20,  5.94step/s]Training:  60%|█████▉    | 179/300 [00:33<00:20,  5.93step/s]Training:  60%|██████    | 180/300 [00:33<00:20,  5.93step/s]Training:  60%|██████    | 181/300 [00:33<00:20,  5.94step/s]Training:  61%|██████    | 182/300 [00:33<00:19,  5.93step/s]Training:  61%|██████    | 183/300 [00:34<00:20,  5.79step/s]Training:  61%|██████▏   | 184/300 [00:34<00:20,  5.69step/s]Training:  62%|██████▏   | 185/300 [00:34<00:20,  5.63step/s]Training:  62%|██████▏   | 186/300 [00:34<00:20,  5.58step/s]Training:  62%|██████▏   | 187/300 [00:34<00:20,  5.53step/s]Training:  63%|██████▎   | 188/300 [00:35<00:20,  5.52step/s]Training:  63%|██████▎   | 189/300 [00:35<00:20,  5.47step/s]Training:  63%|██████▎   | 190/300 [00:35<00:19,  5.50step/s]Training:  64%|██████▎   | 191/300 [00:35<00:19,  5.64step/s]Training:  64%|██████▍   | 192/300 [00:35<00:19,  5.61step/s]Training:  64%|██████▍   | 193/300 [00:35<00:19,  5.57step/s]Training:  65%|██████▍   | 194/300 [00:36<00:19,  5.56step/s]Training:  65%|██████▌   | 195/300 [00:36<00:18,  5.55step/s]Training:  65%|██████▌   | 196/300 [00:36<00:18,  5.57step/s]Training:  66%|██████▌   | 197/300 [00:36<00:18,  5.55step/s]Training:  66%|██████▌   | 198/300 [00:36<00:18,  5.54step/s]Training:  66%|██████▋   | 199/300 [00:37<00:18,  5.53step/s]Training:  67%|██████▋   | 200/300 [00:37<00:18,  5.54step/s]INFO 2026-12-20 17:36:42 ot_train.py:435 step:200 smpl:2K ep:3 epch:0.35 loss:6.668 grdn:155.821 lr:1.0e-05 updt_s:0.176 data_s:0.010
+Training:  67%|██████▋   | 201/300 [00:37<00:17,  5.53step/s]Training:  67%|██████▋   | 202/300 [00:37<00:17,  5.55step/s]Training:  68%|██████▊   | 203/300 [00:37<00:17,  5.54step/s]Training:  68%|██████▊   | 204/300 [00:37<00:17,  5.53step/s]Training:  68%|██████▊   | 205/300 [00:38<00:17,  5.53step/s]Training:  69%|██████▊   | 206/300 [00:38<00:16,  5.54step/s]Training:  69%|██████▉   | 207/300 [00:38<00:16,  5.54step/s]Training:  69%|██████▉   | 208/300 [00:38<00:16,  5.54step/s]Training:  70%|██████▉   | 209/300 [00:38<00:16,  5.53step/s]Training:  70%|███████   | 210/300 [00:39<00:16,  5.53step/s]Training:  70%|███████   | 211/300 [00:39<00:16,  5.52step/s]Training:  71%|███████   | 212/300 [00:39<00:15,  5.53step/s]Training:  71%|███████   | 213/300 [00:39<00:15,  5.53step/s]Training:  71%|███████▏  | 214/300 [00:39<00:15,  5.53step/s]Training:  72%|███████▏  | 215/300 [00:39<00:15,  5.54step/s]Training:  72%|███████▏  | 216/300 [00:40<00:15,  5.55step/s]Training:  72%|███████▏  | 217/300 [00:40<00:15,  5.53step/s]Training:  73%|███████▎  | 218/300 [00:40<00:14,  5.53step/s]Training:  73%|███████▎  | 219/300 [00:40<00:14,  5.54step/s]Training:  73%|███████▎  | 220/300 [00:40<00:14,  5.56step/s]Training:  74%|███████▎  | 221/300 [00:41<00:14,  5.57step/s]Training:  74%|███████▍  | 222/300 [00:41<00:14,  5.55step/s]Training:  74%|███████▍  | 223/300 [00:41<00:13,  5.55step/s]Training:  75%|███████▍  | 224/300 [00:41<00:13,  5.54step/s]Training:  75%|███████▌  | 225/300 [00:41<00:13,  5.56step/s]Training:  75%|███████▌  | 226/300 [00:41<00:13,  5.57step/s]Training:  76%|███████▌  | 227/300 [00:42<00:13,  5.54step/s]Training:  76%|███████▌  | 228/300 [00:42<00:13,  5.54step/s]Training:  76%|███████▋  | 229/300 [00:42<00:12,  5.54step/s]Training:  77%|███████▋  | 230/300 [00:42<00:12,  5.55step/s]Training:  77%|███████▋  | 231/300 [00:42<00:12,  5.55step/s]Training:  77%|███████▋  | 232/300 [00:43<00:12,  5.55step/s]Training:  78%|███████▊  | 233/300 [00:43<00:12,  5.55step/s]Training:  78%|███████▊  | 234/300 [00:43<00:11,  5.54step/s]Training:  78%|███████▊  | 235/300 [00:43<00:11,  5.54step/s]Training:  79%|███████▊  | 236/300 [00:43<00:11,  5.54step/s]Training:  79%|███████▉  | 237/300 [00:43<00:11,  5.55step/s]Training:  79%|███████▉  | 238/300 [00:44<00:11,  5.59step/s]Training:  80%|███████▉  | 239/300 [00:44<00:10,  5.72step/s]Training:  80%|████████  | 240/300 [00:44<00:10,  5.81step/s]Training:  80%|████████  | 241/300 [00:44<00:10,  5.87step/s]Training:  81%|████████  | 242/300 [00:44<00:09,  5.92step/s]Training:  81%|████████  | 243/300 [00:44<00:09,  5.96step/s]Training:  81%|████████▏ | 244/300 [00:45<00:09,  5.98step/s]Training:  82%|████████▏ | 245/300 [00:45<00:09,  6.00step/s]Training:  82%|████████▏ | 246/300 [00:45<00:08,  6.02step/s]Training:  82%|████████▏ | 247/300 [00:45<00:08,  6.02step/s]Training:  83%|████████▎ | 248/300 [00:45<00:08,  6.02step/s]Training:  83%|████████▎ | 249/300 [00:45<00:08,  6.03step/s]Training:  83%|████████▎ | 250/300 [00:46<00:08,  6.03step/s]Training:  84%|████████▎ | 251/300 [00:46<00:08,  6.04step/s]Training:  84%|████████▍ | 252/300 [00:46<00:07,  6.03step/s]Training:  84%|████████▍ | 253/300 [00:46<00:07,  6.04step/s]Training:  85%|████████▍ | 254/300 [00:46<00:07,  6.04step/s]Training:  85%|████████▌ | 255/300 [00:46<00:07,  6.04step/s]Training:  85%|████████▌ | 256/300 [00:47<00:07,  6.04step/s]Training:  86%|████████▌ | 257/300 [00:47<00:07,  6.04step/s]Training:  86%|████████▌ | 258/300 [00:47<00:06,  6.04step/s]Training:  86%|████████▋ | 259/300 [00:47<00:06,  6.03step/s]Training:  87%|████████▋ | 260/300 [00:47<00:06,  6.03step/s]Training:  87%|████████▋ | 261/300 [00:47<00:06,  6.03step/s]Training:  87%|████████▋ | 262/300 [00:48<00:06,  6.02step/s]Training:  88%|████████▊ | 263/300 [00:48<00:06,  6.02step/s]Training:  88%|████████▊ | 264/300 [00:48<00:05,  6.02step/s]Training:  88%|████████▊ | 265/300 [00:48<00:05,  6.02step/s]Training:  89%|████████▊ | 266/300 [00:48<00:05,  6.03step/s]Training:  89%|████████▉ | 267/300 [00:48<00:05,  6.02step/s]Training:  89%|████████▉ | 268/300 [00:49<00:05,  6.03step/s]Training:  90%|████████▉ | 269/300 [00:49<00:05,  6.04step/s]Training:  90%|█████████ | 270/300 [00:49<00:04,  6.05step/s]Training:  90%|█████████ | 271/300 [00:49<00:04,  6.04step/s]Training:  91%|█████████ | 272/300 [00:49<00:04,  6.04step/s]Training:  91%|█████████ | 273/300 [00:49<00:04,  6.03step/s]Training:  91%|█████████▏| 274/300 [00:50<00:04,  6.04step/s]Training:  92%|█████████▏| 275/300 [00:50<00:04,  6.03step/s]Training:  92%|█████████▏| 276/300 [00:50<00:03,  6.04step/s]Training:  92%|█████████▏| 277/300 [00:50<00:03,  6.04step/s]Training:  93%|█████████▎| 278/300 [00:50<00:03,  6.05step/s]Training:  93%|█████████▎| 279/300 [00:50<00:03,  6.05step/s]Training:  93%|█████████▎| 280/300 [00:51<00:03,  6.05step/s]Training:  94%|█████████▎| 281/300 [00:51<00:03,  6.05step/s]Training:  94%|█████████▍| 282/300 [00:51<00:02,  6.04step/s]Training:  94%|█████████▍| 283/300 [00:51<00:02,  6.04step/s]Training:  95%|█████████▍| 284/300 [00:51<00:02,  6.04step/s]Training:  95%|█████████▌| 285/300 [00:51<00:02,  6.03step/s]Training:  95%|█████████▌| 286/300 [00:52<00:02,  6.04step/s]Training:  96%|█████████▌| 287/300 [00:52<00:02,  6.03step/s]Training:  96%|█████████▌| 288/300 [00:52<00:01,  6.02step/s]Training:  96%|█████████▋| 289/300 [00:52<00:01,  6.02step/s]Training:  97%|█████████▋| 290/300 [00:52<00:01,  6.03step/s]Training:  97%|█████████▋| 291/300 [00:52<00:01,  6.03step/s]Training:  97%|█████████▋| 292/300 [00:53<00:01,  6.03step/s]Training:  98%|█████████▊| 293/300 [00:53<00:01,  6.04step/s]Training:  98%|█████████▊| 294/300 [00:53<00:00,  6.05step/s]Training:  98%|█████████▊| 295/300 [00:53<00:00,  6.03step/s]Training:  99%|█████████▊| 296/300 [00:53<00:00,  6.02step/s]Training:  99%|█████████▉| 297/300 [00:53<00:00,  6.00step/s]Training:  99%|█████████▉| 298/300 [00:54<00:00,  5.99step/s]Training: 100%|█████████▉| 299/300 [00:54<00:00,  5.98step/s]Training: 100%|██████████| 300/300 [00:54<00:00,  5.98step/s]INFO 2026-12-20 17:36:59 ot_train.py:455 Checkpoint policy after step 300
+Training: 100%|██████████| 300/300 [00:55<00:00,  5.42step/s]
+INFO 2026-12-20 17:37:00 ot_train.py:529 End of training

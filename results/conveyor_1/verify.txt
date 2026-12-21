@@ -1,0 +1,63 @@
+Store   : stores/conveyor-1
+Spec    : object_motion  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_motion.ttl)
+Episodes: 120
+
+[belt] speed 3..8 cm/s  covered 2/5 bins (>= 10 each)
+
+VIOLATION 'belt' speed 3..4 cm/s has 0 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/0]
+VIOLATION 'belt' speed 6..7 cm/s has 0 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/3]
+VIOLATION 'belt' speed 7..8 cm/s has 0 episode(s); needs at least 10  [spec/object_motion/belt_requirement/cell/4]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/conveyor-1
+Spec    : object_pose  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_pose.ttl)
+Episodes: 120
+
+[blue_cup] x=8.660..8.790  y=6.485..6.515  covered 6/6 cells (>= 5 each)
+
+WARNING   Episode 100: initial position of 'blue_cup' at (8.795433, 6.498265) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 101: initial position of 'blue_cup' at (8.799911, 6.51565) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 103: initial position of 'blue_cup' at (8.763321, 6.518767) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 107: initial position of 'blue_cup' at (8.701267, 6.517657) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 108: initial position of 'blue_cup' at (8.738268, 6.484974) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 112: initial position of 'blue_cup' at (8.79594, 6.487315) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 115: initial position of 'blue_cup' at (8.764576, 6.516482) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 116: initial position of 'blue_cup' at (8.794439, 6.498298) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 119: initial position of 'blue_cup' at (8.739048, 6.519956) is outside the required area; it does not count toward coverage  [conveyor-1]
+WARNING   Episode 14: initial position of 'blue_cup' at (8.781036, 6.517714) is outside the required area; it does not count toward coverage  [conveyor-1]
+          ... and 28 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/conveyor-1
+Spec    : image_augmentation  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/image_augmentation.ttl)
+Episodes: 120
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 5 each)
+
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/conveyor-1
+Spec    : object_property  (/home/marcus/physicalai-cloud/physical-ai26-course-project/my_specs/conveyor_pick/object_property.ttl)
+Episodes: 120
+
+[blue_cup] 2/2 references seen (episodes >= needed); color (0.255, 0.412, 0.882)
+  "blue cup" (name)               58 / 10  
+  "blue object" (color)           62 / 10  
+
+
+RESULT: coverage spec met
+
+Findings written to stores/conveyor-1/findings/
+Figures written to stores/conveyor-1/figures/ (3):
+  stores/conveyor-1/figures/object_motion__belt.png
+  stores/conveyor-1/figures/object_pose__blue_cup.png
+  stores/conveyor-1/figures/image_augmentation__rect_light.png

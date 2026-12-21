@@ -1,0 +1,101 @@
+# OWL vocabulary of the Object Motion axis (extends ontology/core.ttl).
+#
+# Our own addition for the conveyor-pick task, not one of the three axes of the
+# course. Its factor is the belt speed: the belt runs at one speed per episode,
+# drawn at the reset, and the recorder writes it per frame (dataset column
+# belt_speed.<name>, in m/s).
+#
+# An ObjectMotionAxis has BeltSpeedRequirements. A requirement names one belt
+# and a speed range, and splits the range into numBinsSpeed bins; every bin
+# needs at least minEpisodesPerCell episodes.
+#
+# Recorded facts (ingest):
+#   an Episode or Run has a BeltMotion per recorded belt (first frame).
+# Derived by the verifier, never written by hand:
+#   verify  one BeltSpeedCell per bin with its bounds and episodeCount
+#           (Verification), and one BeltSpeedPlacement per finished run and
+#           requirement (Comparison).
+
+@prefix cp:      <http://taica.course/cp/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://taica.course/cp/ontology/object_motion> a owl:Ontology ;
+    dcterms:title "Object Motion axis (conveyor-pick task)"@en ;
+    owl:imports <http://taica.course/cp/ontology> ;
+    owl:versionIRI <http://taica.course/cp/ontology/object_motion/1.0.0> .
+
+# ---- Recorded facts -----------------------------------------------------------
+
+cp:BeltMotion a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cp:name ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ,
+        [ a owl:Restriction ; owl:onProperty cp:beltSpeed ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ;
+    rdfs:label "Belt Motion"@en ;
+    rdfs:comment "One conveyor belt during an episode or run: its name and its speed in m/s."@en .
+
+# ---- Requirements -------------------------------------------------------------
+
+cp:ObjectMotionAxis a owl:Class ;
+    rdfs:subClassOf
+        cp:GeneralizationAxis ,
+        [ a owl:Restriction ; owl:onProperty cp:hasRequirement ; owl:allValuesFrom cp:BeltSpeedRequirement ] ;
+    rdfs:label "Object Motion"@en ;
+    rdfs:comment "How fast the object moves while the robot has to grasp it. Its only factor is the belt speed."@en .
+
+cp:BeltSpeedRequirement a owl:Class ;
+    rdfs:subClassOf
+        cp:AxisRequirement ,
+        [ a owl:Restriction ; owl:onProperty cp:beltName ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ,
+        [ a owl:Restriction ; owl:onProperty cp:speedMin ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:speedMax ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:numBinsSpeed ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ,
+        [ a owl:Restriction ; owl:onProperty cp:minEpisodesPerCell ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ;
+    rdfs:label "Belt Speed Requirement"@en ;
+    rdfs:comment "One belt, its speed range split into bins, and the minimum number of dataset episodes per bin."@en .
+
+# ---- Verification results -----------------------------------------------------
+
+cp:BeltSpeedCell a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cp:index ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty cp:ofRequirement ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:BeltSpeedRequirement ] ,
+        [ a owl:Restriction ; owl:onProperty cp:episodeCount ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:nonNegativeInteger ] ;
+    rdfs:label "Belt Speed Cell"@en ;
+    rdfs:comment "One speed bin of a belt speed requirement, its bounds, and the number of dataset episodes in it. Written by verify."@en .
+
+cp:BeltSpeedPlacement a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cp:ofRun ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:Run ] ,
+        [ a owl:Restriction ; owl:onProperty cp:ofRequirement ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:BeltSpeedRequirement ] ,
+        [ a owl:Restriction ; owl:onProperty cp:covered ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:boolean ] ;
+    rdfs:label "Belt Speed Placement"@en ;
+    rdfs:comment "The speed bin of a finished run (cellI; outside the range it runs past the bins), the cell when inside (cp:inBeltSpeedCell), and whether that bin has at least minEpisodesPerCell dataset episodes."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( cp:BeltMotion cp:BeltSpeedRequirement cp:BeltSpeedCell cp:BeltSpeedPlacement
+                  cp:Dataset cp:Episode cp:Rollout cp:Run cp:TaskObject cp:Position cp:Finding ) .
+
+# ---- Properties ---------------------------------------------------------------
+
+cp:hasBeltMotion a owl:ObjectProperty ;
+    rdfs:label "has belt motion"@en ;
+    rdfs:comment "An episode or run has the motion of each recorded belt."@en .
+cp:inBeltSpeedCell a owl:ObjectProperty ; rdfs:label "in belt speed cell"@en .
+
+cp:beltSpeed a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "belt speed"@en ; rdfs:comment "Metres per second."@en .
+cp:recordedBelt a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "recorded belt"@en ;
+    rdfs:comment "The name of a belt a dataset has a belt_speed.<name> column for."@en .
+cp:beltName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "belt name"@en ;
+    rdfs:comment "The belt a requirement is about, as in the dataset column belt_speed.<name>."@en .
+cp:speedMin a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "speed minimum"@en .
+cp:speedMax a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "speed maximum"@en .
+cp:numBinsSpeed a owl:DatatypeProperty ; rdfs:range xsd:positiveInteger ; rdfs:label "number of speed bins"@en .
+cp:cellSpeedMin a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "cell speed minimum"@en .
+cp:cellSpeedMax a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "cell speed maximum"@en .

@@ -14,8 +14,9 @@ from pathlib import Path
 ROLLOUT_LOG_VERSION = 1
 OBJECT_POSITION_FACTOR = "object_position"
 LIGHTING_FACTOR = "lighting"
+BELT_SPEED_FACTOR = "belt_speed"
 # Factor -> the values of each entry.
-_FACTOR_VALUES = {OBJECT_POSITION_FACTOR: "[x, y, z]", LIGHTING_FACTOR: "[intensity, color_temperature]"}
+_FACTOR_VALUES = {OBJECT_POSITION_FACTOR: "[x, y, z]", LIGHTING_FACTOR: "[intensity, color_temperature]", BELT_SPEED_FACTOR: "[speed]"}
 STATUSES = ("succeeded", "failed", "aborted")
 
 
@@ -49,6 +50,10 @@ class RolloutRun:
         """light name -> (intensity, color temperature) at the start of the run."""
         return {name: (float(v[0]), float(v[1])) for name, v in self.factors.get(LIGHTING_FACTOR, {}).items()}
 
+    @property
+    def belt_speeds(self) -> dict[str, float]:
+        """belt name -> speed in m/s during the run (conveyor-pick task)."""
+        return {name: float(v[0]) for name, v in self.factors.get(BELT_SPEED_FACTOR, {}).items()}
 
 
 @dataclass
